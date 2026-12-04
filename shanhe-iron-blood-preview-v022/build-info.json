@@ -1,0 +1,21 @@
+{
+  "version": "0.22",
+  "release": "ART-24",
+  "previous_version": "0.21",
+  "source_branch": "feat/art-24-enemy-navigation-20261204",
+  "source_commit": "b24b51234730ca2db10d67c2f8e61c821eed3cf1",
+  "features": [
+    "retains V0.21 destructible battlefield, explosive barrels, chain reactions and ammo drops",
+    "weighted shortest-path routing over the existing one-way platform graph",
+    "ground-to-platform and platform-to-platform jump traversal",
+    "elevated-platform drop traversal",
+    "platform-aware line-of-sight and projectile obstruction",
+    "airborne steering and dedicated jump animation"
+  ],
+  "browser_test": "PASS",
+  "browser_run": 47314281234,
+  "browser_checks": 27,
+  "browser_errors": 0,
+  "limitations": "Web preview only; native Godot runtime unchanged. Human visual acceptance remains separate; production approval remains false.",
+  "pages_publish": "GitHub Pages main-branch root; no new CI workflow triggered by this publish path."
+}
