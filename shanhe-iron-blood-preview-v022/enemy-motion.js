@@ -1,4 +1,4 @@
-/* ART-28: raster infantry cutouts with alpha-trimmed boots; existing floor-relative gait retained. */
+/* ART-30: protagonist-matched infantry cutouts; shared height and narrowed side-profile scale. */
 (() => {
 'use strict';
 const pose=function pose(type,mode,t,hit=0,attack=0){
@@ -28,7 +28,7 @@ function assets(T,source,type){
  cache.set(type,a);return a;
 }
 function create(T,parent,source,type){
- const a=assets(T,source,type),k=56/160*(type==='heavy'?1.1:type==='charger'?.94:1),ky=56/160;
+ const a=assets(T,source,type),k=56/160*.60,ky=56/160;
  const root=new T.Group();root.position.z=13;parent.add(root);
  const body=new T.Group();root.add(body);
  function mesh(data,z,tint=0xffffff){const m=new T.Mesh(new T.PlaneGeometry(data.w*k,data.h*ky),new T.MeshBasicMaterial({map:data.tex,color:tint,transparent:true,alphaTest:.08,side:T.DoubleSide,depthWrite:false}));m.position.z=z;return m;}

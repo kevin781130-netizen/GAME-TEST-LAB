@@ -1,21 +1,23 @@
 {
-  "version": "0.26",
-  "release": "ART-28",
+  "version": "0.27",
+  "release": "ART-30",
   "base_commit": "2308ee75674a720e0679dfebe13c897e8bcfd379",
-  "previous_release": "0.25",
+  "previous_release": "0.26",
   "features": [
-    "Three original transparent WebP enemy infantry sprites, 112×160; 1937-inspired khaki uniforms and human anatomy",
-    "Updated alpha crop layout for torso, thighs, puttees and boots; existing pose, movement, attack and defeat behavior retained",
-    "Existing hero, weapons, rescue, navigation, arcade impact and gameplay systems retained"
+    "Rebuilt rifleman, assault infantryman and machine-gunner from the protagonist-matched pixel-art direction",
+    "All three enemy classes share the same 56-world-unit rendered height; removed charger/heavy per-type scale multipliers and normalized horizontal silhouette",
+    "1937 Japanese khaki uniforms, human faces and period field equipment; weapons are integrated in the sprites to avoid duplicate weapon overlays",
+    "Enemy AI, movement, navigation, combat statistics, damage, attack timing, rescue, boss and player systems retained"
   ],
-  "browser_test": "NOT_RUN",
+  "browser_test": "PENDING_AUTOMATIC_GITHUB_ACTIONS",
   "production_approved": false,
-  "limitations": "Historical-style AI-generated art, not archival uniform reconstruction. Browser execution, decoded alpha and motion acceptance still pending. Native Godot unchanged.",
+  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Enemy weapon poses are currently baked/static; gameplay firing and AI remain unchanged. Browser QA is pending.",
   "validation": {
-    "remote_webp_container_header": "PASS: 3/3 (112×160, alpha flag, ALPH and VP8 chunks, RIFF length)",
-    "art28_pages_deployment": "PASS",
-    "art28_pages_run": 47347062796,
-    "art29_browser_tests": "ADDED_NOT_RUN",
-    "browser_test_scope": "asset count 35; actual loaded WebP URLs, dimensions and decoded alpha; existing pose/ground/defeat checks"
+    "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
+    "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; 2px transparent sole margin",
+    "rendered_height": "56 world units for all enemy types",
+    "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
+    "enemy_group_scale": "1.0 for rifle, charger and heavy; former heavy 1.28 multiplier removed",
+    "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout"
   }
 }
