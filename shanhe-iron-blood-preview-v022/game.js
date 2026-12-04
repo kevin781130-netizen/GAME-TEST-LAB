@@ -43,18 +43,18 @@ function nationalistCapTexture(id){
  cloth.addColorStop(0,clean?'#718087':'#68777a');cloth.addColorStop(.48,clean?'#53666e':'#4c6065');cloth.addColorStop(1,clean?'#35464d':'#303f44');
  c.beginPath();c.moveTo(35,47);c.quadraticCurveTo(29,31,44,19);c.bezierCurveTo(64,5,111,7,141,23);c.quadraticCurveTo(157,32,154,44);c.lineTo(38,49);c.closePath();
  c.fillStyle=cloth;c.fill();c.strokeStyle='#26353a';c.lineWidth=3;c.stroke();
- c.beginPath();c.moveTo(40,43);c.quadraticCurveTo(23,42,11,51);c.quadraticCurveTo(34,58,76,54);c.lineTo(155,49);c.quadraticCurveTo(163,47,157,43);c.closePath();
+ c.beginPath();c.moveTo(40,43);c.lineTo(157,43);c.quadraticCurveTo(177,42,184,51);c.quadraticCurveTo(160,58,118,54);c.lineTo(38,49);c.quadraticCurveTo(30,47,34,43);c.closePath();
  const brim=c.createLinearGradient(0,42,0,58);brim.addColorStop(0,'#43565d');brim.addColorStop(1,'#26383e');c.fillStyle=brim;c.fill();c.strokeStyle='#26353a';c.lineWidth=2;c.stroke();
  c.beginPath();c.moveTo(40,43);c.quadraticCurveTo(93,34,153,43);c.strokeStyle='rgba(174,181,166,.52)';c.lineWidth=1.4;c.stroke();
  c.beginPath();c.moveTo(52,17);c.quadraticCurveTo(91,5,129,20);c.strokeStyle='rgba(193,197,178,.28)';c.lineWidth=1.2;c.stroke();
  // Shared, deliberately small Blue Sky with a White Sun badge.
- const bx=59,by=31,br=7;
+ const bx=133,by=31,br=8.2;
  c.beginPath();c.arc(bx,by,br+1.4,0,Math.PI*2);c.fillStyle='#b7b6a5';c.fill();
  c.beginPath();c.arc(bx,by,br,0,Math.PI*2);c.fillStyle='#425f78';c.fill();
  c.strokeStyle='#e0dfd0';c.lineWidth=1;
- for(let i=0;i<12;i++){const a=i*Math.PI/6;c.beginPath();c.moveTo(bx+Math.cos(a)*2.1,by+Math.sin(a)*2.1);c.lineTo(bx+Math.cos(a)*5.1,by+Math.sin(a)*5.1);c.stroke();}
- c.beginPath();c.arc(bx,by,2.1,0,Math.PI*2);c.fillStyle='#f0eee2';c.fill();
- c.beginPath();c.arc(145,37,2.1,0,Math.PI*2);c.fillStyle='#a18b62';c.fill();
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;c.beginPath();c.moveTo(bx+Math.cos(a)*2.4,by+Math.sin(a)*2.4);c.lineTo(bx+Math.cos(a)*5.9,by+Math.sin(a)*5.9);c.stroke();}
+ c.beginPath();c.arc(bx,by,2.4,0,Math.PI*2);c.fillStyle='#f0eee2';c.fill();
+ c.beginPath();c.arc(45,37,2.1,0,Math.PI*2);c.fillStyle='#a18b62';c.fill();
  if(!clean){
   c.strokeStyle='rgba(214,205,177,.42)';c.lineWidth=1;
   for(const p of [[78,16,84,14],[103,13,108,14],[119,46,125,45],[32,47,37,48]]){c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.stroke();}
@@ -63,10 +63,10 @@ function nationalistCapTexture(id){
  const tex=new T.CanvasTexture(canvas);tex.encoding=T.sRGBEncoding;tex.minFilter=T.LinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=false;heroHeadgearTextures[id]=tex;return tex;
 }
 function attachNationalistCap(head,rollFull,width,headH,id){
- const texture=nationalistCapTexture(id),w=width*.88,h=headH*.36;
+ const texture=nationalistCapTexture(id),w=width*.70,h=headH*.30;
  const make=()=>new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.05,side:T.DoubleSide,depthWrite:false,depthTest:false}));
- const cap=make();cap.position.set(-.15,headH*.88,2.6);cap.rotation.z=-.025;cap.renderOrder=12;cap.frustumCulled=false;head.add(cap);
- const capRoll=make();capRoll.position.set(-.15,26,2.6);capRoll.rotation.z=-.025;capRoll.renderOrder=12;capRoll.frustumCulled=false;rollFull.add(capRoll);
+ const cap=make();cap.position.set(.25,headH*.88,2.6);cap.rotation.z=-.012;cap.renderOrder=12;cap.frustumCulled=false;head.add(cap);
+ const capRoll=make();capRoll.position.set(.25,26,2.6);capRoll.rotation.z=-.012;capRoll.renderOrder=12;capRoll.frustumCulled=false;rollFull.add(capRoll);
  return {cap,capRoll};
 }
 // Pixel cuts share the approved side-view texture. Limbs are approximate duplicated strips.
