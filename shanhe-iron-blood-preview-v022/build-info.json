@@ -1,20 +1,16 @@
 {
-  "version": "0.23",
-  "release": "ART-25",
-  "previous_version": "0.22",
-  "source_commit": "d068645cdcaead22cc4e399a2944d486ed691125",
+  "version": "0.24",
+  "release": "ART-26",
+  "source_commit": "5be5c71ad28e0fbbab3412c5da8e79dae8d35691",
   "features": [
-    "3 optional elevated civilian rescue locations",
-    "E interaction at matching platform, once per mission",
-    "80 machine-gun rounds / up to 30 HP / up to 3 grenades",
-    "500 rescue points, 100 per enemy, 50 per destroyed prop, 1500 mission clear",
-    "HUD rescue count, score and proximity prompt",
-    "prior enemy navigation, platforms and destructible props retained"
+    "three original arcade weapons",
+    "optional platform pickups and per-weapon reserves",
+    "Q cycles available special weapons and standard weapon",
+    "five pellet spread, short flame bursts, explosive rocket splash",
+    "new original weapon SVGs with dedicated grip anchors",
+    "existing stage, civilian rescue, AI, vehicles retained"
   ],
   "browser_test": "NOT_RUN_USER_REQUEST",
-  "previous_verified_source": "b24b51234730ca2db10d67c2f8e61c821eed3cf1",
-  "previous_browser_run": 47314281234,
   "production_approved": false,
-  "pages_publish": "static update outside Shanhe CI path; Pages deployment only",
-  "limitations": "Noncombat procedural civilian art and exit animation; no escort AI. Native Godot unchanged; manual playtest pending."
+  "limitations": "procedural artwork; no real audio or native Godot integration; visual and balance acceptance pending"
 }

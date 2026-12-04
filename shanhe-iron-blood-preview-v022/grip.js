@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const solve=function solve(id,shoulder,angle,recoil){
- const specs={default:{w:26,grip:[13,24],support:[49,19],muzzle:[91,14]},machine_gun:{w:34,grip:[38,20],support:[76,18],muzzle:[105,16.5]},melee:{w:26,grip:[24,20],support:[24,20],muzzle:[105,16]}};
+ const specs={default:{w:26,grip:[13,24],support:[49,19],muzzle:[91,14]},machine_gun:{w:34,grip:[38,20],support:[76,18],muzzle:[105,16.5]},melee:{w:26,grip:[24,20],support:[24,20],muzzle:[105,16]},shotgun:{w:34,grip:[36,24],support:[70,22],muzzle:[105,14]},flame:{w:36,grip:[36,24],support:[70,22],muzzle:[105,14]},rocket:{w:42,grip:[36,24],support:[70,22],muzzle:[105,14]}};
  const s=specs[id]||specs.default,k=s.w/112,c=Math.cos(angle),n=Math.sin(angle);
  const origin=[shoulder[0]+7- recoil*c,shoulder[1]-5-recoil*n];
  const rotate=(x,y)=>[origin[0]+x*c-y*n,origin[1]+x*n+y*c];
