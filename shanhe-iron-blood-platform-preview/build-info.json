@@ -1,0 +1,13 @@
+{
+  "version": "0.20",
+  "source": "5ee3013c2507faf45d2b70c4bf63e690b44d7b36",
+  "baseline_qa": "47302057062 FAIL: browser test referenced before outside its context; corrected by passing argument",
+  "asset_count": 32,
+  "platforms": 12,
+  "platform_math_checks": 61,
+  "elevated_enemy_slots": 4,
+  "controls": "Space jump; S+Space drop through; S crouch while grounded",
+  "gameplay": "one-way infantry platforms, ground lane for tanks, perched enemies, height-aware melee, adaptive vertical camera",
+  "browser_test": "pending",
+  "limitations": "procedural platform art, no destructible terrain yet; native Godot unchanged"
+}
