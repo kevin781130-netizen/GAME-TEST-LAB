@@ -1,0 +1,19 @@
+{
+  "version": "0.10",
+  "source": "resized original approved side-view cutouts, binary alpha and lossy WebP",
+  "baseline_qa": "47291653779 success",
+  "hero_resolution": {
+    "zhao": [
+      68,
+      256
+    ],
+    "lin": [
+      51,
+      256
+    ]
+  },
+  "pose_checks": 8,
+  "gameplay": "unchanged",
+  "browser_test": "pending",
+  "limitations": "approximate duplicated leg strips, no original hand-drawn action frames or full-resolution source upload"
+}

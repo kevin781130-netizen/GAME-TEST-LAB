@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'shanhe-iron-blood-polished-preview/**'
+      - 'shanhe-iron-blood-hero-preview/**'
       - '.github/workflows/shanhe-integrated-qa.yml'
   workflow_dispatch:
 permissions:
@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1 three@0.149.0
       - run: npx playwright install --with-deps chromium
-      - run: node --check shanhe-iron-blood-polished-preview/game.js && node --check shanhe-iron-blood-polished-preview/motion.js && node --check shanhe-iron-blood-polished-preview/fx.js && node shanhe-iron-blood-polished-preview/qa.cjs
+      - run: node --check shanhe-iron-blood-hero-preview/game.js && node --check shanhe-iron-blood-hero-preview/motion.js && node --check shanhe-iron-blood-hero-preview/fx.js && node shanhe-iron-blood-hero-preview/qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
