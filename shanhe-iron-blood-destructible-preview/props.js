@@ -4,14 +4,14 @@
 const layout=[
 {id:'barrel-village',type:'barrel',x:660,floor:0,width:22,height:34,hp:25,radius:110},
 {id:'crate-village',type:'wood',x:745,floor:0,width:32,height:32,hp:35},
-{id:'sandbag-village',type:'sandbag',x:850,floor:0,width:46,height:38,hp:80},
+{id:'sandbag-village',type:'sandbag',x:780,floor:0,width:46,height:38,hp:80},
 {id:'crate-bridge',type:'wood',x:1190,floor:87,width:32,height:32,hp:35},
 {id:'barrel-bridge',type:'barrel',x:1380,floor:132,width:22,height:34,hp:25,radius:110},
-{id:'sandbag-bridge',type:'sandbag',x:1580,floor:64,width:46,height:38,hp:80},
+{id:'sandbag-bridge',type:'sandbag',x:1670,floor:64,width:46,height:38,hp:80},
 {id:'barrel-rail',type:'barrel',x:1860,floor:0,width:22,height:34,hp:25,radius:110},
 {id:'crate-catwalk',type:'wood',x:1990,floor:98,width:32,height:32,hp:35},
 {id:'barrel-catwalk',type:'barrel',x:2035,floor:98,width:22,height:34,hp:25,radius:110},
-{id:'ammo-rail',type:'ammo',x:2360,floor:92,width:30,height:36,hp:25,drop:120}
+{id:'ammo-rail',type:'ammo',x:2400,floor:92,width:30,height:36,hp:25,drop:120}
 ];
 function build(T,parent,flatBox,group){
  return layout.map(spec=>{
