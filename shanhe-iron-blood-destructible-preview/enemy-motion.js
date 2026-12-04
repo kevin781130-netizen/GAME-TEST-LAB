@@ -3,10 +3,10 @@
 'use strict';
 const pose=function pose(type,mode,t,hit=0,attack=0){
  const f=type==="charger"?15:type==="heavy"?7:11,step=type==="charger"?6:type==="heavy"?3.5:4.8;
- const a=mode==="move"?Math.sin(t*f):0;
- const feet=[{x:-4+a*step,y:Math.max(0,a)*2.8},{x:4-a*step,y:Math.max(0,-a)*2.8}];
+ const jumping=mode==="jump",a=mode==="move"?Math.sin(t*f):0;
+ const feet=jumping?[{x:-5,y:5},{x:5,y:5}]:[{x:-4+a*step,y:Math.max(0,a)*2.8},{x:4-a*step,y:Math.max(0,-a)*2.8}];
  const h=Math.max(0,Math.min(1,hit/.14)),k=Math.max(0,Math.min(1,attack/.18));
- return {feet,hip:20-(mode==="wind"?1.2:0)-(mode==="move"?Math.abs(a)*.8:0),lean:(mode==="move"?-.075:mode==="wind"?-.12:0)+h*.15+k*(type==="charger"?-.22:.085),recoil:k*2.5,tint:h,attack:k};
+ return {feet,hip:20+(jumping?2.5:0)-(mode==="wind"?1.2:0)-(mode==="move"?Math.abs(a)*.8:0),lean:(jumping?-.11:mode==="move"?-.075:mode==="wind"?-.12:0)+h*.15+k*(type==="charger"?-.22:.085),recoil:k*2.5,tint:h,attack:k};
 };
 const cache=new Map();
 function assets(T,source,type){

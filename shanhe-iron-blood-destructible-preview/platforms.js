@@ -38,5 +38,7 @@ function build(parent,box,group){
   if(style==='steel'){for(const x of [-width*.30,width*.30]){const brace=box(g,x,p.y*.38,2,3,p.y*.63,1,mid);brace.rotation.z=x<0?-.35:.35;}}
  }
 }
-window.ShanhePlatforms={layout,landing,advance,build};
+const api={layout,landing,advance,build};
+if(typeof window!=='undefined')window.ShanhePlatforms=api;
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
