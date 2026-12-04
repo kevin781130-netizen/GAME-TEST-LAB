@@ -1,0 +1,16 @@
+{
+  "version": "0.11",
+  "source": "5018de4f5f6f611dc50c2cb6c6b2177e8eb54e41",
+  "baseline_qa": "47293041562 success",
+  "asset_count": 32,
+  "procedural_materials": 6,
+  "environment_pool": {
+    "shadows": 16,
+    "fog": 8,
+    "smoke": 6,
+    "specks": 12
+  },
+  "gameplay": "unchanged",
+  "browser_test": "pending",
+  "limitations": "procedural surface grain, layered fog and fake contact shadows; not new painted production backgrounds or physical lighting"
+}
