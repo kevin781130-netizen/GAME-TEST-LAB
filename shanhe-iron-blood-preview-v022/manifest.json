@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
-  "status": "browser-verified-candidate",
-  "preview_commit": "b24b51234730ca2db10d67c2f8e61c821eed3cf1",
+  "status": "manual-playtest-candidate",
+  "version": "0.23",
+  "source_commit": "d068645cdcaead22cc4e399a2944d486ed691125",
   "entrypoint": "index.html",
   "assets": {
     "actions.js": "22ed3617b86b447327198a3853b698eee7cf7ea1",
@@ -38,31 +39,24 @@
     "assets/weapon_machine_gun.svg": "4e5a7f08538f2f963a0e52da4eeccb343a84e4aa",
     "assets/weapon_melee.svg": "dc82520903431780f20578ba3f5a4f77cd4f82ec",
     "assets/zhao_tieshan.webp": "c3319c6eebcc9b4ef21d1996b87609c9a43f890f",
+    "build-info.json": "52d44a9d22e613eec4cc21b915d4306499915370",
     "crouch.js": "6da24a612c68749b39364971261ef472ca0b2572",
     "enemy-motion.js": "40f9d9fe96e7838c7c23dff5f0f7795200316c20",
     "enemy-navigation.js": "8f3c0b0c51792fd2391baa91fb72b7ca5b6894fd",
     "environment.js": "95ba1ed082c9370f31c01ed7408e79ff746c5710",
     "fx.js": "6c572937337897ea1237d2ac29df9471e06280e6",
-    "game.js": "07228d4757b41eac45ddb8cdc4bfa470ed84819f",
+    "game.js": "04aa89fef4134891cafb9c7ee55154e47b3a5473",
     "grip.js": "95fb30f1960582691f9adc745cc87ee05c739883",
     "impact.js": "9aed9cec21ee351c3d8e94376bd9754f1dea92aa",
+    "index.html": "5fdf2c0749a4081873aa05a403192f7e1c2d2ab7",
     "machine-motion.js": "eb6726fae5f717017de61459dc5d3f55861e7863",
     "motion.js": "fdc537425e6ec9800b70c2a13c5e862d779d5df2",
     "platforms.js": "a6ca27fad0840ac312213d8f758ae0a2c019c6e8",
     "props.js": "ec4f95363036ff04424fd2be520c93cd73b37bb2",
-    "qa.cjs": "2dc25842bc4970eb8f93975274ccdd61d68b8b8b"
+    "qa.cjs": "2dc25842bc4970eb8f93975274ccdd61d68b8b8b",
+    "rescue.js": "5768f00bc6856f982096aac3cd939ee7f7b19441"
   },
-  "browser_verified": true,
+  "browser_verified": false,
   "production_approved": false,
-  "qa": {
-    "run_id": 47314281234,
-    "result": "success",
-    "checks": 27,
-    "errors": 0,
-    "source_branch": "b24b51234730ca2db10d67c2f8e61c821eed3cf1"
-  },
-  "pages": {
-    "target": "main branch root",
-    "publish": "automatic"
-  }
+  "qa": "NOT_RUN_USER_REQUEST"
 }
