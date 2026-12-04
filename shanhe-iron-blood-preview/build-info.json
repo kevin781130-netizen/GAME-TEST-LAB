@@ -1,0 +1,10 @@
+{
+  "version": "0.1",
+  "engine": "Three.js r149",
+  "kind": "independent-browser-greybox",
+  "reference_godot_commit": "161507e1d2f45f7ac5b520e5a89912dd8a5c5f74",
+  "scope": "single-player, three zones, weapons, tank, three-phase boss",
+  "production_assets": false,
+  "godot_export": false,
+  "browser_test": "not run"
+}
