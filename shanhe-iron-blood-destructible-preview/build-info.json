@@ -20,6 +20,13 @@
     "120-round ammo drop",
     "solid infantry movement collision; jump over; tank lane retained"
   ],
-  "browser_test": "pending",
-  "limitations": "procedural props; no persistent terrain deformation; native Godot unchanged"
+  "browser_test": "PASS",
+  "limitations": "procedural props; no persistent terrain deformation; native Godot unchanged",
+  "source_commit": "aae4ca4ad31d2b3ac835d3dc1a2f8fa80b2dca49",
+  "browser_run": 47304820001,
+  "browser": "Chromium 151.0.7922.34",
+  "browser_checks": 21,
+  "browser_errors": 0,
+  "pages_deploy": "PASS",
+  "pages_run": 47304819416
 }
