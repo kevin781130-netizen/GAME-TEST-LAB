@@ -1,17 +1,17 @@
 {
-  "version": "0.27",
-  "release": "ART-30",
+  "version": "0.28",
+  "release": "ART-31",
   "base_commit": "2308ee75674a720e0679dfebe13c897e8bcfd379",
-  "previous_release": "0.26",
+  "previous_release": "ART-30",
   "features": [
-    "Rebuilt rifleman, assault infantryman and machine-gunner from the protagonist-matched pixel-art direction",
-    "All three enemy classes share the same 56-world-unit rendered height; removed charger/heavy per-type scale multipliers and normalized horizontal silhouette",
-    "1937 Japanese khaki uniforms, human faces and period field equipment; weapons are integrated in the sprites to avoid duplicate weapon overlays",
+    "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
+    "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
+    "All three enemy classes share the same 56-world-unit rendered height after alpha-trim normalization",
     "Enemy AI, movement, navigation, combat statistics, damage, attack timing, rescue, boss and player systems retained"
   ],
-  "browser_test": "PASS: 28/28",
+  "browser_test": "PASS: 28 checks; Chromium 151.0.7922.34; zero browser or asset errors",
   "production_approved": false,
-  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Enemy weapon poses are currently baked/static; gameplay firing and AI remain unchanged. Browser QA is pending.",
+  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged.",
   "validation": {
     "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
     "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; alpha crop yields 157px visible height (1px top trim, 2px sole margin)",
@@ -19,10 +19,11 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "PASS: 28/28 checks; Chromium 151.0.7922.34; zero browser or asset errors",
-    "browser_qa_commit": "58401bc1ef73c2e9095781ef6285e6036732e1a6",
-    "browser_qa_run_id": 47351778983,
+    "browser_qa": "PASS: 28 checks; Chromium 151.0.7922.34; zero browser or asset errors",
+    "browser_qa_commit": "e677111713581d2693d9f01ffda2428e9685c825",
+    "browser_qa_run_id": 47391915110,
     "pages_deployment": "PASS",
-    "pages_deployment_run_id": 47351777086
+    "pages_deployment_run_id": 47391913007,
+    "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA"
   }
 }
