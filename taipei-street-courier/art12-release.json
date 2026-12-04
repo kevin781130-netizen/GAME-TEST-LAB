@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "project": "TAIPEI-STREET-COURIER",
+  "feature": "ART-12",
+  "sourceRepository": "kevin781130-netizen/TAIPEI-STREET-COURIER",
+  "sourceBranch": "feat/art-pipeline-20261204",
+  "sourceCommit": "bbdd2dd102eda32bd7725f5b2cb787b9e871a229",
+  "deployment": "Direct GitHub Pages content commit; no user-local build; source-repository CI not used",
+  "buildBasis": "Existing P2.6 CDN preview runtime with current-branch world-chunk-streaming.js and taipei-district-styles.js substituted",
+  "verification": {
+    "javascriptSyntax": "PASS (V8 parse of both updated bundles)",
+    "sourceBaselineAnchors": "PASS (original modules matched source main before replacement)",
+    "art12WorldModule": "PASS (frontage rows and shopfront diagnostics present)",
+    "art12DistrictStyle": "PASS (facadeDetailVersion 3 and shopfront batches present)",
+    "previewReferences": "PASS",
+    "browserWebGLVisualReview": "PENDING"
+  },
+  "limitations": [
+    "Isolated ART-12 feature preview, not a full production esbuild build of all 25 commits ahead of source main.",
+    "Inherits the P2.6 CDN preview runtime and its documented placeholder atlas assets.",
+    "Visual quality and performance still require browser testing."
+  ]
+}
