@@ -1,0 +1,11 @@
+{
+  "version": "0.14",
+  "source": "6adda73d9b471a27bbeaf4d30c615d6296da3186",
+  "issue": "P0 hanging arms and floating gun",
+  "asset_count": 32,
+  "grip_geometry_checks": 15,
+  "visual": "runtime forearm tint masking, shoulder-to-elbow-to-hand segments, SVG grip/support/muzzle anchors, recoil synchronized",
+  "physics": "original projectile origin and hit rules retained; tracer offset fades over .10s",
+  "browser_test": "pending",
+  "limitations": "synthetic arms, original hanging silhouette partially retained; actual visual acceptance required"
+}
