@@ -11,5 +11,27 @@
     "sourceModule": "src/js/urban-scale.js",
     "sourceCommit": "8098556ec9eab77253e96406345e47aa69ed95ca",
     "verification": "Reproduced exact wallUV exception without scale module; actual deployed NEAR builder passed mocked geometry contract with scale module. HTML module syntax and load order verified. Live WebGL/browser not run."
+  },
+  "atlasFix": {
+    "id": "ART-17-ART-01",
+    "sourceCommit": "8098556ec9eab77253e96406345e47aa69ed95ca",
+    "assets": [
+      {
+        "name": "TAIPEI_FACADE_ATLAS",
+        "file": "taipei-facades.png",
+        "sha": "edaba0d8da0fbdd050030c48c860ed5f4c899c10"
+      },
+      {
+        "name": "TAIPEI_PORTRAIT_ATLAS",
+        "file": "courier-portraits.png",
+        "sha": "ca51113639c3eb87844229faae3e527a9f13d219"
+      },
+      {
+        "name": "TAIPEI_SHOP_ATLAS",
+        "file": "taipei-shopfronts.png",
+        "sha": "05475a7ca63248f60b3525c0ea31876b97e3ae99"
+      }
+    ],
+    "verification": "All three copied binary blobs match source Git SHA. Loader and JS syntax checked. Real visual/browser test and GLB integration remain pending."
   }
 }
