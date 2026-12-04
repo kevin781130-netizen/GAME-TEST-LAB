@@ -84,7 +84,7 @@ function heroVisual(actor,id){
  const split=group(rig),top=id==='lin_wanqing'?.53:.57,knee=id==='lin_wanqing'?.75:.76,upperH=56*top,thighH=56*(knee-top),shinH=56*(1-knee);
  const upper=group(split),neck=id==='lin_wanqing'?.235:.225,headH=56*neck,torsoH=upperH-headH;
  const torso=section(grip.body,neck,top,width,torsoH,2);torso.position.y=torsoH/2-.6;upper.add(torso);
- const head=group(upper,0,torsoH-.6,3),headMesh=section(grip.body,0,neck,width,headH,0);headMesh.position.y=headH/2;head.add(headMesh);const headgear=id==='zhao_tieshan'?attachNationalistCap(head,rollFull,width,headH,id):null;
+ const head=group(upper,0,torsoH-.6,3),headMesh=section(grip.body,0,neck,width,headH,0);headMesh.position.y=headH/2;head.add(headMesh);const headgear=(id==='zhao_tieshan'||id==='lin_wanqing')?attachNationalistCap(head,rollFull,width,headH,id):null;
  const lower=group(rig),lowerH=56-upperH,lowerMesh=section(grip.body,top,1,width,lowerH,0);lowerMesh.position.y=lowerH/2;lower.add(lowerMesh);
  function leg(z,tint){const hip=group(split,0,0,z),thigh=section(grip.body,top,knee,width,thighH,0,tint);thigh.position.y=-thighH/2;hip.add(thigh);const joint=group(hip,0,-thighH,0);const shin=section(grip.body,knee,1,width,shinH,0,tint);shin.position.y=-shinH/2;joint.add(shin);return {hip,joint};}
  const rear=leg(-1,0xb2b2b2),front=leg(1,0xffffff);split.visible=false;
