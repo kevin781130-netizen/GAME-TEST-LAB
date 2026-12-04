@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "feature": "ART-18",
+  "sourceCommit": "f0bdf82b31e2fb22a3e58d21bb95b3736f85fe70",
+  "basePreview": "ART-17 Atlas Fix / P2.6 CDN",
+  "qualification": "Source + preview bundle and loader syntax; 8 mocked source contracts passed.",
+  "limitations": "Stylized ground glow, not true mirror reflection. Real WebGL/visual/FPS and production build unverified. Original GLB integration remains pending.",
+  "rollback": "?wetart=off",
+  "baseAssets": "Reuse ART-17 original atlas PNGs and scale boot fix."
+}
