@@ -1,0 +1,10 @@
+{
+  "version": "0.8",
+  "source": "f9ecedb97dde3e21c9c28b2c6dcdc23cf2b4fd66",
+  "asset_count": 32,
+  "static_hud_references": 24,
+  "qa": "GitHub Actions Chromium; pending actual run",
+  "test_scope": "keyboard and instrumented wave/boss scenarios, not full unaided playthrough",
+  "production_art": false,
+  "changes": "mesh disposal, asset timeouts, camera retry, terminal protection, tank exit visual state, sRGB output"
+}
