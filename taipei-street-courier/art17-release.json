@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "feature": "ART-17",
+  "sourceCommit": "8098556ec9eab77253e96406345e47aa69ed95ca",
+  "basePreview": "ART-16 / P2.6 CDN",
+  "qualification": "16 mocked-renderer street checks, emission mask/cache contracts and bundle syntax passed in cloud JS harness.",
+  "limitations": "Material emission only; no new light objects; real GPU/visual and production build not verified."
+}
