@@ -1,0 +1,13 @@
+{
+  "version": "0.18",
+  "source": "3ad304bb41810f0ce34776c34f44655d93ad0511",
+  "baseline_qa": "47300978382 success",
+  "asset_count": 32,
+  "ground_checks": 9,
+  "enemy_types": 3,
+  "visual": "alpha-trimmed boot soles, alternating grounded gait, independent torso/weapon windup and attack, hit tint, capped 12 defeat sprites",
+  "defeat_duration": 0.68,
+  "gameplay": "original AI, hit rules, stats, defeat count and zone progression retained; defeat visuals are non-collidable",
+  "browser_test": "pending",
+  "limitations": "procedural cutout, no full skeletal or hand-drawn animation; visual ground acceptance pending"
+}
