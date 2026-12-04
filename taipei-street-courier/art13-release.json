@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "feature": "ART-13",
+  "sourceRepository": "kevin781130-netizen/TAIPEI-STREET-COURIER",
+  "sourceCommit": "b45b1ad54e83f7bc273182e55a7a40ffde430f62",
+  "basePreview": "ART-12 / P2.6 CDN",
+  "qualification": "14 renderer-double street checks plus texture/cache script passed via cloud JS harness; bundle syntax passed; no actual WebGL or production build",
+  "limitations": "Painted arcade cues only; no new traversable arcade; inherits preview placeholder assets; stable version unchanged"
+}
