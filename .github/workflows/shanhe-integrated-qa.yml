@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'shanhe-iron-blood-platform-preview/**'
+      - 'shanhe-iron-blood-destructible-preview/**'
       - '.github/workflows/shanhe-integrated-qa.yml'
   workflow_dispatch:
 permissions:
@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1 three@0.149.0
       - run: npx playwright install --with-deps chromium
-      - run: node --check shanhe-iron-blood-platform-preview/game.js && node --check shanhe-iron-blood-platform-preview/motion.js && node --check shanhe-iron-blood-platform-preview/fx.js && node --check shanhe-iron-blood-platform-preview/environment.js && node --check shanhe-iron-blood-platform-preview/impact.js && node --check shanhe-iron-blood-platform-preview/grip.js && node --check shanhe-iron-blood-platform-preview/aim-pose.js && node --check shanhe-iron-blood-platform-preview/crouch.js && node --check shanhe-iron-blood-platform-preview/actions.js && node --check shanhe-iron-blood-platform-preview/enemy-motion.js && node --check shanhe-iron-blood-platform-preview/machine-motion.js && node --check shanhe-iron-blood-platform-preview/platforms.js && node shanhe-iron-blood-platform-preview/qa.cjs
+      - run: node --check shanhe-iron-blood-destructible-preview/game.js && node --check shanhe-iron-blood-destructible-preview/motion.js && node --check shanhe-iron-blood-destructible-preview/fx.js && node --check shanhe-iron-blood-destructible-preview/environment.js && node --check shanhe-iron-blood-destructible-preview/impact.js && node --check shanhe-iron-blood-destructible-preview/grip.js && node --check shanhe-iron-blood-destructible-preview/aim-pose.js && node --check shanhe-iron-blood-destructible-preview/crouch.js && node --check shanhe-iron-blood-destructible-preview/actions.js && node --check shanhe-iron-blood-destructible-preview/enemy-motion.js && node --check shanhe-iron-blood-destructible-preview/machine-motion.js && node --check shanhe-iron-blood-destructible-preview/platforms.js && node --check shanhe-iron-blood-destructible-preview/props.js && node shanhe-iron-blood-destructible-preview/qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
