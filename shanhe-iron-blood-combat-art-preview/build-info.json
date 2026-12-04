@@ -1,0 +1,19 @@
+{
+  "version": "0.4",
+  "source": "f44a547d7c18547ea2c3423ab832bb566992d064",
+  "art": "original procedural SVG candidates",
+  "enemies": [
+    "rifle",
+    "charger",
+    "heavy"
+  ],
+  "weapon_visuals": [
+    "default",
+    "machine_gun",
+    "heavy",
+    "melee"
+  ],
+  "browser_test": "not run",
+  "gameplay": "unchanged except horizontal melee tolerance; heavy weapon used by heavy enemy only",
+  "limitations": "not raster concept art or full character animation; no new playable weapon"
+}
