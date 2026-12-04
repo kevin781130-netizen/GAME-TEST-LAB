@@ -1,10 +1,32 @@
 {
-  "version": "0.1",
-  "engine": "Three.js r149",
-  "kind": "independent-browser-greybox",
-  "reference_godot_commit": "161507e1d2f45f7ac5b520e5a89912dd8a5c5f74",
-  "scope": "single-player, three zones, weapons, tank, three-phase boss",
-  "production_assets": false,
-  "godot_export": false,
-  "browser_test": "not run"
+  "version": "0.21",
+  "source": "53487a8d7cb1779906a8961b57071eddeb578a32",
+  "baseline_qa": 47302895226,
+  "baseline_result": "success",
+  "prop_count": 10,
+  "prop_types": {
+    "barrel": 4,
+    "wood": 3,
+    "sandbag": 2,
+    "ammo": 1
+  },
+  "features": [
+    "shot collision",
+    "destructible one-way cover",
+    "explosive barrels",
+    "bounded chain reaction depth 6",
+    "grenade area damage",
+    "six animated debris shards per destroyed prop",
+    "120-round ammo drop",
+    "solid infantry movement collision; jump over; tank lane retained"
+  ],
+  "browser_test": "PASS",
+  "limitations": "procedural props; no persistent terrain deformation; native Godot unchanged",
+  "source_commit": "aae4ca4ad31d2b3ac835d3dc1a2f8fa80b2dca49",
+  "browser_run": 47304820001,
+  "browser": "Chromium 151.0.7922.34",
+  "browser_checks": 21,
+  "browser_errors": 0,
+  "pages_deploy": "PASS",
+  "pages_run": 47304819416
 }
