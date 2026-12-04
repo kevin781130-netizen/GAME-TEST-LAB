@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "feature": "ART-14",
+  "sourceCommit": "fd49bf719c1af507ed8df5b55d97fb82081619ff",
+  "basePreview": "ART-13 / P2.6 CDN",
+  "qualification": "Planner contract and JS syntax passed; browser and integrated physics not verified.",
+  "limitations": "Synthesized arcade, opt-in; live candidate count and sidewalk traversability unknown."
+}
