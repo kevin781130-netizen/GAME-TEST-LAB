@@ -1,0 +1,11 @@
+{
+  "version": "0.16",
+  "source": "1271360d89ce17b994911176f34552889f9a846a",
+  "baseline_qa": "47297951524 FAIL: direction test interrupted by death",
+  "crouch_geometry_checks": 4,
+  "asset_count": 32,
+  "visual": "dedicated crouch leg chain, horizontal boots, articulated hand texture, actual mesh world-space grip evidence",
+  "qa": "pose-only isolation via explicit QA hook; normal combat tests reset afterwards",
+  "browser_test": "pending",
+  "limitations": "single side view; procedural cutout, human visual acceptance pending; grounded S crouches, down aim airborne only"
+}
