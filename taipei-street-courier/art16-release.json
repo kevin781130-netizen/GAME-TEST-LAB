@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "feature": "ART-16",
+  "sourceCommit": "154dd1d27d7df8bcf32dcbde9db066aad1684c7a",
+  "basePreview": "ART-15 / P2.6 CDN",
+  "qualification": "Furniture planning contracts, 15 mocked-renderer street checks and bundle syntax passed in cloud JS harness. No full build or live browser test.",
+  "limitations": "Decorative wall-mounted props only; no freestanding street lamps or physical collision. Live counts and placement unverified."
+}
