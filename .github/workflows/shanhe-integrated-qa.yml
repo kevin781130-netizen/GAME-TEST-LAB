@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'shanhe-iron-blood-crouch-preview/**'
+      - 'shanhe-iron-blood-actions-preview/**'
       - '.github/workflows/shanhe-integrated-qa.yml'
   workflow_dispatch:
 permissions:
@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1 three@0.149.0
       - run: npx playwright install --with-deps chromium
-      - run: node --check shanhe-iron-blood-crouch-preview/game.js && node --check shanhe-iron-blood-crouch-preview/motion.js && node --check shanhe-iron-blood-crouch-preview/fx.js && node --check shanhe-iron-blood-crouch-preview/environment.js && node --check shanhe-iron-blood-crouch-preview/impact.js && node --check shanhe-iron-blood-crouch-preview/grip.js && node --check shanhe-iron-blood-crouch-preview/aim-pose.js && node --check shanhe-iron-blood-crouch-preview/crouch.js && node shanhe-iron-blood-crouch-preview/qa.cjs
+      - run: node --check shanhe-iron-blood-actions-preview/game.js && node --check shanhe-iron-blood-actions-preview/motion.js && node --check shanhe-iron-blood-actions-preview/fx.js && node --check shanhe-iron-blood-actions-preview/environment.js && node --check shanhe-iron-blood-actions-preview/impact.js && node --check shanhe-iron-blood-actions-preview/grip.js && node --check shanhe-iron-blood-actions-preview/aim-pose.js && node --check shanhe-iron-blood-actions-preview/crouch.js && node --check shanhe-iron-blood-actions-preview/actions.js && node shanhe-iron-blood-actions-preview/qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

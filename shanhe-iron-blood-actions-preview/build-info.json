@@ -1,0 +1,18 @@
+{
+  "version": "0.17",
+  "source": "66c6f1ac523788926466a08e5d8f4e58cc8b30e5",
+  "baseline_qa": "47300216471 success",
+  "human_crouch_grip": "approved",
+  "action_checks": 7,
+  "asset_count": 32,
+  "actions": [
+    "fire",
+    "melee",
+    "hit",
+    "death"
+  ],
+  "visual": "additive action envelopes, short settled death pose; 0.42s fail overlay delay",
+  "gameplay": "original damage, fire rate, movement, collision and combat resolution retained",
+  "browser_test": "pending",
+  "limitations": "procedural sprite motion, not painted action frames or skeletal animation"
+}
