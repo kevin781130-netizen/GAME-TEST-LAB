@@ -91,7 +91,7 @@ function update(actor,target,platforms,dt,options={}){
   if(nav.airTarget===GROUND)nav.airTargetX=target.x;
   else if(nav.airTarget){
    const landing=byId(nav.airTarget,platforms);
-   if(landing){const desired=nav.airTarget===goal?target.x:nav.airTargetX;nav.airTargetX=clamp(desired??((landing.x1+landing.x2)/2),landing.x1+o.landingInset,landing.x2-o.landingInset);}
+   if(landing){nav.airTargetX=clamp(nav.airTargetX??((landing.x1+landing.x2)/2),landing.x1+o.landingInset,landing.x2-o.landingInset);}
   }
   if(nav.airTargetX!==null&&nav.airTargetX!==undefined)moveToward(actor,nav.airTargetX,speed,dt);
   else moveToward(actor,target.x,speed,dt);
@@ -113,7 +113,7 @@ function update(actor,target,platforms,dt,options={}){
  const next=path[1];
  if(current===GROUND){
   const to=byId(next,platforms);if(!to){nav.state='unreachable';return nav;}
-  const landingX=clamp(target.x,to.x1+o.landingInset,to.x2-o.landingInset);
+  const side=Math.sign(target.x-actor.x)||1,landingX=clamp(target.x-side*32,to.x1+o.landingInset,to.x2-o.landingInset);
   nav.launchX=landingX;nav.landingX=landingX;nav.state='approach_jump';
   if(moveToward(actor,landingX,speed,dt)){
    actor.vy=o.jumpVelocity;actor.grounded=false;actor.platform=null;actor.dropId=null;
@@ -136,7 +136,7 @@ function update(actor,target,platforms,dt,options={}){
  let launchX,landingX;
  if(overlapLeft<=overlapRight){
   launchX=clamp(actor.x,overlapLeft,overlapRight);
-  landingX=clamp(target.x,overlapLeft,overlapRight);
+  landingX=clamp(target.x-(Math.sign(target.x-actor.x)||1)*32,overlapLeft,overlapRight);
  }else if(to.x1>from.x2){
   launchX=from.x2-o.edgeInset;landingX=to.x1+o.edgeInset;
  }else{
