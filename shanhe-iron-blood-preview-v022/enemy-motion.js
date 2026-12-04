@@ -28,7 +28,7 @@ function assets(T,source,type){
  cache.set(type,a);return a;
 }
 function create(T,parent,source,type){
- const a=assets(T,source,type),k=56/160*.60,ky=56/160;
+ const a=assets(T,source,type),k=56/158*.60,ky=56/158;
  const root=new T.Group();root.position.z=13;parent.add(root);
  const body=new T.Group();root.add(body);
  function mesh(data,z,tint=0xffffff){const m=new T.Mesh(new T.PlaneGeometry(data.w*k,data.h*ky),new T.MeshBasicMaterial({map:data.tex,color:tint,transparent:true,alphaTest:.08,side:T.DoubleSide,depthWrite:false}));m.position.z=z;return m;}
