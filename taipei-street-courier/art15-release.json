@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "feature": "ART-15",
+  "sourceCommit": "7fc94550f24e2c2d439e01b98f2bbc92da6919c4",
+  "basePreview": "ART-14 / P2.6 CDN",
+  "qualification": "Pure sidewalk helper contract and JS syntax passed via cloud harness. Full browser, geometry clipping and physics unverified.",
+  "limitations": "Visual only; eligible corner candidates and live sidewalk continuity unknown; previous preview unchanged."
+}
