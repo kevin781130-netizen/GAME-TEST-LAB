@@ -14,8 +14,8 @@
   "limitations": "Generated historical-style game art, not archival uniform reconstruction. Enemy weapon poses are currently baked/static; gameplay firing and AI remain unchanged. Browser QA is pending.",
   "validation": {
     "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
-    "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; 2px transparent sole margin",
-    "rendered_height": "56 world units for all enemy types",
+    "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; alpha crop yields 157px visible height (1px top trim, 2px sole margin)",
+    "rendered_height": "Exactly 56 world units for all enemy types after alpha-trim normalization",
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "1.0 for rifle, charger and heavy; former heavy 1.28 multiplier removed",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout"
