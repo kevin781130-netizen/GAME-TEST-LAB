@@ -9,7 +9,7 @@
     "1937 Japanese khaki uniforms, human faces and period field equipment; weapons are integrated in the sprites to avoid duplicate weapon overlays",
     "Enemy AI, movement, navigation, combat statistics, damage, attack timing, rescue, boss and player systems retained"
   ],
-  "browser_test": "PENDING_AUTOMATIC_GITHUB_ACTIONS",
+  "browser_test": "PASS: 28/28",
   "production_approved": false,
   "limitations": "Generated historical-style game art, not archival uniform reconstruction. Enemy weapon poses are currently baked/static; gameplay firing and AI remain unchanged. Browser QA is pending.",
   "validation": {
@@ -18,6 +18,11 @@
     "rendered_height": "Exactly 56 world units for all enemy types after alpha-trim normalization",
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
-    "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout"
+    "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
+    "browser_qa": "PASS: 28/28 checks; Chromium 151.0.7922.34; zero browser or asset errors",
+    "browser_qa_commit": "58401bc1ef73c2e9095781ef6285e6036732e1a6",
+    "browser_qa_run_id": 47351778983,
+    "pages_deployment": "PASS",
+    "pages_deployment_run_id": 47351777086
   }
 }
