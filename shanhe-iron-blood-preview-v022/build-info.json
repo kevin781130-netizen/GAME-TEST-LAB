@@ -10,5 +10,12 @@
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
-  "limitations": "AI-generated historical-style sprite art, not archival uniform reconstruction. Raster and crop checks passed offline; actual browser motion, visual acceptance and Pages deployment not yet verified."
+  "limitations": "Historical-style AI-generated art, not archival uniform reconstruction. Browser execution, decoded alpha and motion acceptance still pending. Native Godot unchanged.",
+  "validation": {
+    "remote_webp_container_header": "PASS: 3/3 (112×160, alpha flag, ALPH and VP8 chunks, RIFF length)",
+    "art28_pages_deployment": "PASS",
+    "art28_pages_run": 47347062796,
+    "art29_browser_tests": "ADDED_NOT_RUN",
+    "browser_test_scope": "asset count 35; actual loaded WebP URLs, dimensions and decoded alpha; existing pose/ground/defeat checks"
+  }
 }
