@@ -1,0 +1,20 @@
+{
+  "version": "0.5",
+  "source": "513b5b76f274a1a6fa20a0a57ae66475cf935128",
+  "machine_assets": [
+    "tank_hull",
+    "tank_wheel",
+    "tank_turret",
+    "tank_barrel",
+    "boss_hull",
+    "boss_turret",
+    "boss_engine",
+    "boss_core",
+    "boss_damage",
+    "burst"
+  ],
+  "art": "original SVG candidates",
+  "behavior": "presentation only; prior combat values retained",
+  "browser_test": "not run",
+  "limitations": "2D layered machinery, wheel rotation not simulated track belt; no 3D rig or production textures"
+}
