@@ -1,16 +1,14 @@
 {
-  "version": "0.25",
-  "release": "ART-27",
-  "source_commit": "19616e0626b613e9b0c71e019449304443c9dcd7",
+  "version": "0.26",
+  "release": "ART-28",
+  "base_commit": "2308ee75674a720e0679dfebe13c897e8bcfd379",
+  "previous_release": "0.25",
   "features": [
-    "30-slot pooled blast overlay: fireballs, delayed smoke and expanding shockwave",
-    "reduced-motion disables added blast overlay",
-    "enemy and boss hit indicator",
-    "3-second kill streak, +50 per additional chain step capped at 250 per kill",
-    "streak bonus included in final score; highest chain on result screen",
-    "existing damage, weapons, platforms, rescues and AI retained"
+    "Three original transparent WebP enemy infantry sprites, 112×160; 1937-inspired khaki uniforms and human anatomy",
+    "Updated alpha crop layout for torso, thighs, puttees and boots; existing pose, movement, attack and defeat behavior retained",
+    "Existing hero, weapons, rescue, navigation, arcade impact and gameplay systems retained"
   ],
-  "browser_test": "NOT_RUN_USER_REQUEST",
+  "browser_test": "NOT_RUN",
   "production_approved": false,
-  "limitations": "Procedural effects; no audio changes; visual, balance and runtime acceptance pending; native Godot unchanged."
+  "limitations": "AI-generated historical-style sprite art, not archival uniform reconstruction. Raster and crop checks passed offline; actual browser motion, visual acceptance and Pages deployment not yet verified."
 }

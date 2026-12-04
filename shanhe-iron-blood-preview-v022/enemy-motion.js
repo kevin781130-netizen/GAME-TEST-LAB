@@ -1,4 +1,4 @@
-/* ART-20: enemy cutouts with alpha-trimmed boots, floor-relative gait and bounded defeat poses. */
+/* ART-28: raster infantry cutouts with alpha-trimmed boots; existing floor-relative gait retained. */
 (() => {
 'use strict';
 const pose=function pose(type,mode,t,hit=0,attack=0){
@@ -24,7 +24,7 @@ function assets(T,source,type){
   const tex=new T.CanvasTexture(out);tex.encoding=T.sRGBEncoding;tex.minFilter=T.LinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=false;
   return {tex,w:out.width/sx,h:out.height/sy,centerX:x+(loX+out.width/2)/sx,removedBottom:(c.height-1-hiY)/sy};
  }
- const a={upper:crop(0,0,112,101),thigh:crop(48,96,32,34,[[48,96],[76,95],[79,119],[71,130],[53,130],[52,120]]),shin:crop(49,124,28,19,[[54,124],[73,124],[71,142],[50,142]]),boot:crop(47,138,39,18,[[53,138],[71,138],[73,146],[85,147],[85,155],[48,155],[47,148]]),full:crop(0,0,112,160)};
+ const a={upper:crop(0,0,112,96),thigh:crop(46,92,45,30,[[48,92],[87,92],[90,112],[86,121],[57,121],[50,107]]),shin:crop(56,113,32,29),boot:crop(55,138,45,17),full:crop(0,0,112,160)};
  cache.set(type,a);return a;
 }
 function create(T,parent,source,type){
