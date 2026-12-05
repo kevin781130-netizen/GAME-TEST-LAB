@@ -136,6 +136,24 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   assert(high.renderCalls>low.renderCalls,JSON.stringify({low:low.renderCalls,high:high.renderCalls}));
   assert.equal(low.state,before.state);assert.equal(low.zone,before.zone);assert.equal(low.p.hp,before.p.hp);assert.equal(low.p.x,before.p.x);
  });
+ await check('adaptive resolution governor drives renderer DPR and atmosphere tiers',async()=>{
+  const before=await snap();
+  const slowSteps=Math.max(1,Math.floor((before.quality.ratio-.9+1e-6)/.1)+1);
+  await page.evaluate(steps=>{const q=window.__shanheQA;q.sampleQualityFrame(17);for(let i=0;i<steps*24;i++)q.sampleQualityFrame(30);},slowSteps);
+  await renderFrames();
+  const low=await snap();assert(low.quality.ratio<.9,JSON.stringify(low.quality));
+  assert.equal(low.environment.quality,'low');
+  assert.deepEqual(low.environment.budget,{fog:4,plumes:2,shadows:8,specks:4});
+  assert.equal(low.viewport.pixelRatio,low.quality.ratio);
+  const fastSteps=Math.ceil((1.15-low.quality.ratio+1e-6)/.05);
+  await page.evaluate(steps=>{const q=window.__shanheQA;for(let i=0;i<steps*180;i++)q.sampleQualityFrame(10);},fastSteps);
+  await renderFrames();
+  const high=await snap();assert(high.quality.ratio>1.15,JSON.stringify(high.quality));
+  assert.equal(high.environment.quality,'high');
+  assert.deepEqual(high.environment.budget,{fog:8,plumes:6,shadows:16,specks:12});
+  assert.equal(high.viewport.pixelRatio,high.quality.ratio);
+  assert.equal(high.p.hp,before.p.hp);assert.equal(high.p.x,before.p.x);assert.equal(high.zone,before.zone);assert.equal(high.state,before.state);
+ });
  await check('no uncaught browser or asset errors',async()=>assert.deepEqual(report.errors,[]));
  report.status='PASS';
  }catch(e){report.status='FAIL';report.errors.push(e.stack||String(e));console.error(e.stack||String(e));if(page)await page.screenshot({path:path.join(resultDir,'failure.png')}).catch(()=>{});process.exitCode=1;}
