@@ -210,6 +210,9 @@ function syncAudio(){const s=audio.stats();audioState.textContent=s.muted?'已�
 function unlockAudio(){audio.unlock().then(syncAudio);}
 mute.addEventListener('change',()=>{audio.setMuted(mute.checked);if(!mute.checked)unlockAudio();syncAudio();});volume.addEventListener('input',()=>{audio.setVolume(Number(volume.value)/100);unlockAudio();syncAudio();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.clear();});
+// Return keyboard focus to the playfield when a settings change is committed.
+function focusPlayfield(){screen.focus({preventScroll:true});}
+for(const control of [reducedMotion,mute,volume,ambientToggle,musicToggle,musicVolume])control.addEventListener('change',()=>{if(active)focusPlayfield();});
 let noticeTime=0,damageTime=0;
 function announce(message,seconds=1.8){$('notice').textContent=message;noticeTime=seconds;}
 function fx(kind,x,y,size,life,angle=0){
@@ -362,8 +365,8 @@ function updateHud(){
  if(state==='boss'&&boss){const q=activePart();$('bossname').textContent='PHASE '+(boss.phase+1)+'/3 · '+q.name+' '+q.hp+'/'+q.max;$('bossbar').firstElementChild.style.width=(q.hp/q.max*100)+'%';for(let i=0;i<3;i++){const cell=$('part'+i);cell.classList.toggle('done',boss.parts[i].hp<=0);cell.classList.toggle('current',i===boss.phase&&boss.parts[i].hp>0);cell.textContent=['砲塔','動力艙','核心'][i]+(boss.parts[i].hp<=0?' ×':'');}}
 }
 const controls=new Set(['KeyA','KeyD','KeyW','KeyS','Space','KeyJ','KeyL','KeyF','KeyE','KeyQ','ShiftLeft','ShiftRight','ControlLeft','ControlRight','KeyR']);
-addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement)return;if(e.target instanceof HTMLInputElement&&e.code==='Space')return;if(!controls.has(e.code))return;e.preventDefault();if(!e.repeat&&audio.stats().state!=='running')unlockAudio();if(e.code==='KeyR'&&!e.repeat){if(!start.disabled)reset();return;}if(!keys.has(e.code))edge.add(e.code);keys.add(e.code);});addEventListener('keyup',e=>{keys.delete(e.code);});addEventListener('blur',()=>{keys.clear();edge.clear();});
-function resize(){renderer.setSize(screen.clientWidth,screen.clientHeight,false);}addEventListener('resize',resize);resize();start.addEventListener('click',()=>{unlockAudio();reset();});syncAudio();reset();active=false;overlay.hidden=false;Promise.all([loadHero('zhao_tieshan'),loadHero('lin_wanqing'),...combatIds.map(loadCombat)]).then(results=>{start.disabled=false;start.textContent='開始試玩';if(!results.every(Boolean))$('message').textContent+='（部分美術載入失敗，使用白模。）';});
+addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement)return;if(e.target instanceof HTMLInputElement&&e.code==='Space')return;if(!controls.has(e.code))return;e.preventDefault();if(!e.repeat&&audio.stats().state!=='running')unlockAudio();if(e.code==='KeyR'&&!e.repeat){if(!start.disabled){reset();focusPlayfield();}return;}if(!keys.has(e.code))edge.add(e.code);keys.add(e.code);});addEventListener('keyup',e=>{keys.delete(e.code);});addEventListener('blur',()=>{keys.clear();edge.clear();});
+function resize(){renderer.setSize(screen.clientWidth,screen.clientHeight,false);}addEventListener('resize',resize);resize();start.addEventListener('click',()=>{unlockAudio();reset();focusPlayfield();});syncAudio();reset();active=false;overlay.hidden=false;Promise.all([loadHero('zhao_tieshan'),loadHero('lin_wanqing'),...combatIds.map(loadCombat)]).then(results=>{start.disabled=false;start.textContent='開始試玩';if(!results.every(Boolean))$('message').textContent+='（部分美術載入失敗，使用白模。）';});
 // Test hooks are exposed only in an explicit QA session, never during normal play.
 function gripEvidence(actor){
  const r=actor.motionRig;if(!r?.grip.pose)return null;const g=r.grip.pose,m=r.art.variants[r.activeWeapon];

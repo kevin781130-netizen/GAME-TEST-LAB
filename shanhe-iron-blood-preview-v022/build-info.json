@@ -1,7 +1,7 @@
 {
-  "version": "0.33",
-  "release": "ART-37",
-  "previous_release": "ART-36",
+  "version": "0.34",
+  "release": "ART-38",
+  "previous_release": "ART-37",
   "features": [
     "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
     "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
@@ -11,7 +11,8 @@
     "Original procedural Web Audio SFX with 24 concurrent voices, per-event throttling, volume and mute; no gameplay changes",
     "Two bounded procedural ambient sources with village/bridge/rail presets, player-relative stereo and distance attenuation, combat and transient ducking, independent ambience toggle and lifecycle cleanup",
     "Original three-mode procedural BGM, bar-boundary transitions, transient ducking, separate relative music volume and toggle, 12-voice music cap and lifecycle cleanup",
-    "Persisted real Chromium audio acceptance suite; keyboard focus regression fix; dedicated audio CI job and full existing regression gate"
+    "Persisted real Chromium audio acceptance suite; keyboard focus regression fix; dedicated audio CI job and full existing regression gate",
+    "ART-38 returns focus to playfield after committed settings changes and retry; isolated pose-lab audio fixture, explicit reset before wave progression and regression for Space after checkbox changes"
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
@@ -23,8 +24,8 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-37",
-    "pages_deployment": "NOT_DEPLOYED for ART-37",
+    "browser_qa": "NOT_RUN for ART-38",
+    "pages_deployment": "NOT_DEPLOYED for ART-38",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
     "metadata_revision_qa": "NOT_RUN",
     "manual_playtest": "PENDING",
@@ -34,9 +35,17 @@
     "historical_pages_deployment_run_id": 47402336443,
     "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported",
     "music_mock_checks": "PASS: 13 checks: inactive silent, explore, ducking, bar transition deferred, combat transition, no backlog, boss transition, voice cap, toggle cleanup, resume, zero volume, reset cleanup, suspended silent",
-    "audio_native_qa": "NOT_RUN; 14 real-browser checks defined in audio-qa.cjs"
+    "audio_native_qa": "NOT_RUN; 15 native Chromium checks defined",
+    "art37_ci": {
+      "run_id": 47509998526,
+      "commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
+      "conclusion": "failure",
+      "audio_pass_before_failure": 9,
+      "audio_failure": "pose lab required",
+      "browser_failure": "tank Space jump timeout (qa.cjs line 46)"
+    }
   },
   "metadata_revision": "ART-33",
-  "source_commit": "7a327dfbee11a4374c91095383d1c1e3851aa851",
+  "source_commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
   "source_commit_role": "parent baseline; not the current commit"
 }
