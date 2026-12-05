@@ -1,45 +1,26 @@
-/* ART-34: original procedural arcade SFX; no sampled media. */
+/* ART-35: bounded procedural SFX, player-relative stereo, adaptive ambient mix. */
 (()=>{'use strict';
 function createAudio(host){
-  const profiles={
-    default:[.075,1700,170,.15],machine_gun:[.048,2200,240,.11],shotgun:[.19,1000,85,.22],flame:[.105,420,0,.09],rocket:[.25,600,65,.19],tank:[.30,480,45,.24],enemy:[.075,1100,125,.065],hit:[.045,2700,0,.055],hurt:[.14,420,95,.13],melee:[.09,850,130,.14],blast:[.44,360,42,.23],pickup:[.16,0,660,.12],rescue:[.28,0,880,.14],boss:[.35,270,90,.19],phase:[.30,0,440,.15],win:[.48,0,784,.17],fail:[.35,0,165,.16],switch:[.055,0,520,.08]
-  };
-  const cap=24, voices=new Set(), last=new Map();let ctx=null,master=null,limiter=null,noise=null,volume=.45,muted=false,played=0,dropped=0,pending=null,error=false;
-  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-  function clear(){for(const v of [...voices]){try{v.stop();}catch{}v.done();}last.clear();}
-  function gain(){if(master&&ctx)master.gain.setTargetAtTime(muted?0:volume*.55,ctx.currentTime,.015);}
-  function unlock(){
-    if(muted)return Promise.resolve(false);
-    if(pending)return pending;
-    try{
-      if(!ctx){const C=host.AudioContext||host.webkitAudioContext;if(!C)return Promise.resolve(false);
-        ctx=new C();master=ctx.createGain();limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.ratio.value=12;master.connect(limiter);limiter.connect(ctx.destination);
-        master.gain.value=volume*.55;noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.5),ctx.sampleRate);const data=noise.getChannelData(0);let seed=1937;
-        for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[i]=(seed/4294967296)*2-1;}
-      }
-      if(ctx.state==="running")return Promise.resolve(true);
-      pending=Promise.resolve(ctx.resume()).then(()=>ctx.state==="running",()=>false).finally(()=>{pending=null;});return pending;
-    }catch{error=true;return Promise.resolve(false);}
-  }
-  function play(id,strength=1){
-    if(muted||volume===0||!ctx||ctx.state!=="running"||!master||!noise||error||!Object.hasOwn(profiles,id))return false;
-    const now=ctx.currentTime;strength=Number.isFinite(strength)?clamp(strength,.1,1):1;
-    const [duration,cutoff,pitch,level]=profiles[id],gap=id==="hit"?.045:id==="blast"?.065:id==="enemy"?.055:.025;
-    if(voices.size>=cap||now-(last.get(id)??-Infinity)<gap){dropped++;return false;}
-    const nodes=[],sources=[];let v;
-    try{
-      const envelope=ctx.createGain();nodes.push(envelope);envelope.connect(master);envelope.gain.setValueAtTime(.0001,now);envelope.gain.linearRampToValueAtTime(level*strength,now+.006);envelope.gain.exponentialRampToValueAtTime(.0001,now+duration);
-      if(cutoff){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter();nodes.push(s,f);sources.push(s);s.buffer=noise;f.type="lowpass";f.frequency.setValueAtTime(cutoff,now);f.frequency.exponentialRampToValueAtTime(Math.max(60,cutoff*.25),now+duration);s.connect(f);f.connect(envelope);}
-      if(pitch){const s=ctx.createOscillator();nodes.push(s);sources.push(s);s.type=id==="win"||id==="pickup"||id==="rescue"||id==="phase"?"sine":"triangle";s.frequency.setValueAtTime(pitch,now);s.frequency.exponentialRampToValueAtTime(id==="win"||id==="rescue"||id==="pickup"?pitch*1.5:Math.max(30,pitch*.5),now+duration);s.connect(envelope);}
-      let left=sources.length;v={stop(){for(const s of sources){try{s.stop();}catch{}}},done(){if(!voices.delete(v))return;for(const n of nodes){try{n.disconnect();}catch{}}}};voices.add(v);
-      for(const s of sources){s.onended=()=>{if(--left===0)v.done();};s.start(now);s.stop(now+duration+.01);}
-      last.set(id,now);played++;return true;
-    }catch{if(v){v.stop();v.done();}else for(const n of nodes){try{n.disconnect();}catch{}}error=true;return false;}
-  }
-  function setMuted(value){muted=!!value;if(muted)clear();gain();}
-  function setVolume(value){if(Number.isFinite(value)){volume=clamp(value,0,1);gain();}}
-  function stats(){return {supported:!!(host.AudioContext||host.webkitAudioContext),state:error?"error":ctx?.state||"locked",muted,volume,active:voices.size,capacity:cap,played,dropped};}
-  return {unlock,play,clear,setMuted,setVolume,stats};
+ const profiles={default:[.075,1700,170,.15],machine_gun:[.048,2200,240,.11],shotgun:[.19,1000,85,.22],flame:[.105,420,0,.09],rocket:[.25,600,65,.19],tank:[.30,480,45,.24],enemy:[.075,1100,125,.065],hit:[.045,2700,0,.055],hurt:[.14,420,95,.13],melee:[.09,850,130,.14],blast:[.44,360,42,.23],pickup:[.16,0,660,.12],rescue:[.28,0,880,.14],boss:[.35,270,90,.19],phase:[.30,0,440,.15],win:[.48,0,784,.17],fail:[.35,0,165,.16],switch:[.055,0,520,.08]};
+ const cap=24,voices=new Set(),last=new Map(),zones=[[380,42,.052,.012],[650,54,.065,.014],[240,67,.050,.025]];
+ let ctx=null,master=null,noise=null,volume=.45,muted=false,played=0,dropped=0,pending=null,error=false,ambient=null,ambientEnabled=true,listenerX=0,listenerY=0,duckUntil=0,mixAt=-Infinity,mixKey="",ambientLevel=0;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const hidden=()=>!!host.document?.hidden;
+ function spatial(x,y){if(!Number.isFinite(x))return {pan:0,gain:1};const dx=x-listenerX,dy=Number.isFinite(y)?y-listenerY:0;return {pan:clamp(dx/320,-1,1)*.85,gain:1/(1+(Math.hypot(dx,dy)/320)**2)};}
+ function setListener(x,y){if(Number.isFinite(x))listenerX=x;if(Number.isFinite(y))listenerY=y;}
+ function stopAmbient(){const a=ambient;ambient=null;ambientLevel=0;mixKey="";mixAt=-Infinity;if(!a)return;for(const s of a.sources){try{s.stop();}catch{}}for(const n of a.nodes){try{n.disconnect();}catch{}}}
+ function clear(){for(const v of [...voices]){try{v.stop();}catch{}v.done();}last.clear();stopAmbient();duckUntil=0;}
+ function gain(){if(master&&ctx)master.gain.setTargetAtTime(muted?0:volume*.55,ctx.currentTime,.015);}
+ function unlock(){if(muted||hidden())return Promise.resolve(false);if(pending)return pending;try{if(!ctx){const C=host.AudioContext||host.webkitAudioContext;if(!C)return Promise.resolve(false);ctx=new C();master=ctx.createGain();const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.ratio.value=12;master.connect(limiter);limiter.connect(ctx.destination);master.gain.value=volume*.55;noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.5),ctx.sampleRate);const data=noise.getChannelData(0);let seed=1937;for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[i]=(seed/4294967296)*2-1;}}if(ctx.state==="running")return Promise.resolve(true);pending=Promise.resolve(ctx.resume()).then(()=>ctx.state==="running",()=>false).finally(()=>{pending=null;});return pending;}catch{error=true;return Promise.resolve(false);}}
+ function ready(){return !muted&&volume>0&&ctx?.state==="running"&&master&&noise&&!error&&!hidden();}
+ function startAmbient(){const nodes=[],sources=[];try{const wind=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),windGain=ctx.createGain(),drone=ctx.createOscillator(),droneGain=ctx.createGain();nodes.push(wind,filter,windGain,drone,droneGain);sources.push(wind,drone);wind.buffer=noise;wind.loop=true;filter.type="lowpass";windGain.gain.value=0;droneGain.gain.value=0;drone.type="sine";wind.connect(filter);filter.connect(windGain);windGain.connect(master);drone.connect(droneGain);droneGain.connect(master);wind.start();drone.start();ambient={nodes,sources,filter,windGain,drone,droneGain};}catch{for(const s of sources){try{s.stop();}catch{}}for(const n of nodes){try{n.disconnect();}catch{}}return false;}return true;}
+ function updateAmbient(zone,active,combat=false,boss=false){if(!active||!ambientEnabled||!ready()){stopAmbient();return;}if(!ambient&&!startAmbient())return;const now=ctx.currentTime,idx=clamp(Number.isInteger(zone)?zone:0,0,2),duck=now<duckUntil,key=[idx,!!combat,!!boss,duck].join(":");if(key===mixKey||now-mixAt<.08)return;mixKey=key;mixAt=now;const [cut,pitch,w,d]=zones[idx],factor=duck?.32:combat?.65:1;ambientLevel=factor;ambient.filter.frequency.setTargetAtTime(boss?180:cut,now,.25);ambient.drone.frequency.setTargetAtTime(boss?38:pitch,now,.3);ambient.windGain.gain.setTargetAtTime(w*factor,now,.20);ambient.droneGain.gain.setTargetAtTime((boss?.04:d)*factor,now,.20);}
+ function play(id,strength=1,x,y){if(!ready()||!Object.hasOwn(profiles,id))return false;const now=ctx.currentTime,s=spatial(x,y);strength=(Number.isFinite(strength)?clamp(strength,.1,1):1)*s.gain;const [duration,cutoff,pitch,level]=profiles[id],gap=id==="hit"?.045:id==="blast"?.065:id==="enemy"?.055:.025;if(voices.size>=cap||now-(last.get(id)??-Infinity)<gap||strength<.025){dropped++;return false;}const nodes=[],sources=[];let v;try{const envelope=ctx.createGain();nodes.push(envelope);if(typeof ctx.createStereoPanner==="function"&&Number.isFinite(x)){const pan=ctx.createStereoPanner();nodes.push(pan);pan.pan.value=s.pan;envelope.connect(pan);pan.connect(master);}else envelope.connect(master);envelope.gain.setValueAtTime(.0001,now);envelope.gain.linearRampToValueAtTime(Math.max(.0001,level*strength),now+.006);envelope.gain.exponentialRampToValueAtTime(.0001,now+duration);if(cutoff){const n=ctx.createBufferSource(),f=ctx.createBiquadFilter();nodes.push(n,f);sources.push(n);n.buffer=noise;f.type="lowpass";f.frequency.setValueAtTime(cutoff,now);f.frequency.exponentialRampToValueAtTime(Math.max(60,cutoff*.25),now+duration);n.connect(f);f.connect(envelope);}if(pitch){const n=ctx.createOscillator();nodes.push(n);sources.push(n);n.type=["win","pickup","rescue","phase"].includes(id)?"sine":"triangle";n.frequency.setValueAtTime(pitch,now);n.frequency.exponentialRampToValueAtTime(["win","rescue","pickup"].includes(id)?pitch*1.5:Math.max(30,pitch*.5),now+duration);n.connect(envelope);}let left=sources.length;v={stop(){for(const n of sources){try{n.stop();}catch{}}},done(){if(!voices.delete(v))return;for(const n of nodes){try{n.disconnect();}catch{}}}};voices.add(v);for(const n of sources){n.onended=()=>{if(--left===0)v.done();};n.start(now);n.stop(now+duration+.01);}last.set(id,now);played++;if(["blast","hurt","boss","phase","tank","rocket","shotgun","rescue"].includes(id))duckUntil=Math.max(duckUntil,now+.35);return true;}catch{if(v){v.stop();v.done();}else for(const n of nodes){try{n.disconnect();}catch{}}error=true;stopAmbient();return false;}}
+ function setMuted(v){muted=!!v;if(muted)clear();gain();}
+ function setVolume(v){if(Number.isFinite(v)){volume=clamp(v,0,1);if(!volume)clear();gain();}}
+ function setAmbientEnabled(v){ambientEnabled=!!v;if(!ambientEnabled)stopAmbient();}
+ function stats(){return {supported:!!(host.AudioContext||host.webkitAudioContext),state:error?"error":ctx?.state||"locked",muted,volume,active:voices.size,capacity:cap,played,dropped,ambientEnabled,ambientSources:ambient?2:0,ambientLevel};}
+ return {unlock,play,clear,setMuted,setVolume,stats,setListener,spatial,updateAmbient,setAmbientEnabled,stopAmbient};
 }
 window.ShanheAudio=createAudio(window);
 })();

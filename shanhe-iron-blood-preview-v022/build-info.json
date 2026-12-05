@@ -1,18 +1,19 @@
 {
-  "version": "0.30",
-  "release": "ART-34",
-  "previous_release": "ART-32",
+  "version": "0.31",
+  "release": "ART-35",
+  "previous_release": "ART-34",
   "features": [
     "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
     "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
     "All three enemy classes share the same 56-world-unit rendered height after alpha-trim normalization",
     "Enemy AI, movement, navigation, combat statistics, damage, attack timing, rescue, boss and player systems retained",
     "Three Japanese infantry WebP assets updated with gold star insignia on helmets and field cap (ART-32)",
-    "Original procedural Web Audio SFX with 24 concurrent voices, per-event throttling, volume and mute; no gameplay changes"
+    "Original procedural Web Audio SFX with 24 concurrent voices, per-event throttling, volume and mute; no gameplay changes",
+    "Two bounded procedural ambient sources with village/bridge/rail presets, player-relative stereo and distance attenuation, combat and transient ducking, independent ambience toggle and lifecycle cleanup"
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
-  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no music or listening acceptance.",
+  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no music or listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers.",
   "validation": {
     "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
     "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; alpha crop yields 157px visible height (1px top trim, 2px sole margin)",
@@ -20,8 +21,8 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-34",
-    "pages_deployment": "NOT_DEPLOYED for ART-34",
+    "browser_qa": "NOT_RUN for ART-35",
+    "pages_deployment": "NOT_DEPLOYED for ART-35",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
     "metadata_revision_qa": "NOT_RUN",
     "manual_playtest": "PENDING",
@@ -29,9 +30,9 @@
     "historical_browser_qa_run_id": 47402338325,
     "historical_pages_deployment_commit": "fb2a60b17f3c647c62ed310d2731385e34753de0",
     "historical_pages_deployment_run_id": 47402336443,
-    "audio_mock_checks": "PASS: locked, unlock, play, throttle, voice cap, mute, zero volume, unmute, clear, unsupported"
+    "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported"
   },
   "metadata_revision": "ART-33",
-  "source_commit": "4792b7eef4a428832f5ae818b7b812356b364650",
+  "source_commit": "8d8c69406c3a28fb2e6a0cbd2d774af111af3831",
   "source_commit_role": "parent baseline; not the current commit"
 }
