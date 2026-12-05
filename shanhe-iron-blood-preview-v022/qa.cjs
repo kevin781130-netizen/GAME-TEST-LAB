@@ -24,6 +24,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.route('https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js',route=>route.fulfill({path:require.resolve('three').replace(/three\.cjs$/,'three.min.js'),contentType:'text/javascript'}));
  await page.goto('http://127.0.0.1:'+server.address().port+'/?qa=1',{waitUntil:'load'});
  const snap=()=>page.evaluate(()=>window.__shanheQA.snapshot());
+ const renderFrames=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const wait=async fn=>{try{return await page.waitForFunction(fn,null,{timeout:15000});}catch(e){const snapshot=await page.evaluate(()=>window.__shanheQA?.snapshot?.());e.message+='\nQA_SNAPSHOT '+JSON.stringify(snapshot);throw e;}};
  const scenario=name=>page.evaluate(n=>window.__shanheQA.scenario(n),name);
  await check('adaptive resolution governor hysteresis and limits',async()=>{const q=qualityApi.create({dpr:2,max:1.25,min:.75,slowAfter:3,fastAfter:4});assert.equal(q.snapshot().ratio,1.25);assert.equal(q.sample(NaN),false);assert.equal(q.sample(0),false);q.sample(24);q.sample(24);assert.equal(q.snapshot().ratio,1.25);assert.equal(q.sample(24),true);assert.equal(q.snapshot().ratio,1.15);q.sample(17);assert.equal(q.snapshot().slowFrames,0);for(let i=0;i<4;i++)q.sample(10);assert.equal(q.snapshot().ratio,1.2);for(let i=0;i<200;i++)q.sample(30);assert.equal(q.snapshot().ratio,.75);for(let i=0;i<1000;i++)q.sample(10);assert(q.snapshot().ratio<=1.25);});
@@ -122,14 +123,14 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await check('mobile portrait/landscape layout, fullscreen and adaptive WebGL viewport',async()=>{await page.setViewportSize({width:390,height:844});await page.locator('#touchEnabled').check();await wait(()=>!document.querySelector('#rotateHint').hidden);let r=await page.locator('#screen').boundingBox();assert(r.width>0&&r.height>0&&r.width/r.height>1.7);await page.setViewportSize({width:844,height:390});await wait(()=>document.querySelector('#rotateHint').hidden);r=await page.locator('#screen').boundingBox();assert(r.width>r.height&&r.width>=480,JSON.stringify(r));let s=await snap();assert(s.quality.ratio>=.75&&s.quality.ratio<=1.5);assert(s.viewport.width>0&&s.viewport.height>0);assert(Math.abs(s.viewport.aspect-s.viewport.width/s.viewport.height)<.001);assert(s.camera.right>s.camera.left);await page.locator('#fullscreenBtn').click();await wait(()=>document.fullscreenElement?.id==='gameStage');assert.equal((await snap()).viewport.fullscreen,true);assert.equal(await page.locator('#fullscreenBtn').textContent(),'退出全螢幕');await page.locator('#fullscreenBtn').click();await wait(()=>!document.fullscreenElement);assert.equal((await snap()).viewport.fullscreen,false);});
  await check('adaptive atmosphere particle budgets and low-end mobile tier preserve gameplay state',async()=>{
   const before=await snap();
-  await page.evaluate(()=>window.__shanheQA.setVisualQuality(.8));
+  await page.evaluate(()=>window.__shanheQA.setVisualQuality(.8));await renderFrames();
   const low=await snap();assert.equal(low.environment.quality,'low');
   assert.deepEqual(low.environment.budget,{fog:4,plumes:2,shadows:8,specks:4});
   assert.equal(low.environment.visibleFog,4);assert.equal(low.environment.visiblePlumes,2);assert.equal(low.environment.visibleSpecks,4);
-  await page.evaluate(()=>window.__shanheQA.setVisualQuality(1.0));
+  await page.evaluate(()=>window.__shanheQA.setVisualQuality(1.0));await renderFrames();
   const balanced=await snap();assert.equal(balanced.environment.quality,'balanced');
   assert.deepEqual(balanced.environment.budget,{fog:6,plumes:4,shadows:12,specks:8});
-  await page.evaluate(()=>window.__shanheQA.setVisualQuality(1.25));
+  await page.evaluate(()=>window.__shanheQA.setVisualQuality(1.25));await renderFrames();
   const high=await snap();assert.equal(high.environment.quality,'high');
   assert.deepEqual(high.environment.budget,{fog:8,plumes:6,shadows:16,specks:12});
   assert(high.renderCalls>low.renderCalls,JSON.stringify({low:low.renderCalls,high:high.renderCalls}));
