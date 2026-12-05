@@ -203,6 +203,9 @@ const reducedMotion=$('reducedMotion');reducedMotion.checked=impactFeedback.stat
 const audio=window.ShanheAudio;
 const mute=$('audioMute'),volume=$('audioVolume'),audioState=$('audioState'),ambientToggle=$('ambientEnabled');
 ambientToggle.addEventListener('change',()=>{audio.setAmbientEnabled(ambientToggle.checked);if(ambientToggle.checked)unlockAudio();});
+const musicToggle=$('musicEnabled'),musicVolume=$('musicVolume');
+musicToggle.addEventListener('change',()=>{audio.setMusicEnabled(musicToggle.checked);if(musicToggle.checked)unlockAudio();});
+musicVolume.addEventListener('input',()=>{audio.setMusicVolume(Number(musicVolume.value)/100);unlockAudio();});
 function syncAudio(){const s=audio.stats();audioState.textContent=s.muted?'已靜音':s.state==='running'?'音效啟用':!s.supported||s.state==='error'?'音效不可用':'音效待啟用';}
 function unlockAudio(){audio.unlock().then(syncAudio);}
 mute.addEventListener('change',()=>{audio.setMuted(mute.checked);if(!mute.checked)unlockAudio();syncAudio();});volume.addEventListener('input',()=>{audio.setVolume(Number(volume.value)/100);unlockAudio();syncAudio();});
@@ -311,7 +314,7 @@ function updateBossArt(b){if(b.cannon){b.recoil=Math.max(0,b.recoil-1/60*5);cons
 function limit(){return zone<zones.length?zones[zone].gate: L;}
 function aim(){let x=Number(keys.has('KeyD'))-Number(keys.has('KeyA')),y=Number(keys.has('KeyW'))-Number(keys.has('KeyS'));if((p.mounted?tank.y<1:p.grounded)&&y<0)y=0;if(!x&&!y)x=p.face;const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;return [Math.cos(a),Math.sin(a)];}
 function land(o,dt){o.vy-=2100*dt;o.y=Math.max(0,o.y+o.vy*dt);if(!o.y)o.vy=0;}
-function finish(win){if(!active)return;audio.stopAmbient();audio.play(win?'win':'fail');active=false;state=win?'clear':'fail';if(!win){p.deathAge=0;p.actionState='death';p.motionState='death';}$('title').textContent=win?'MISSION COMPLETE':'MISSION FAILED';$('message').textContent='擊倒敵兵 '+defeated+' 名 · 救援 '+civilians.filter(c=>c.rescued).length+'/'+civilians.length+' · 得分 '+(defeated*100+propsDestroyed*50+rescueScore+streak.bonus+(win?1500:0))+' · 最高連殺 '+streak.best+' · 時間 '+elapsed.toFixed(1)+' 秒';start.textContent='重新挑戰';overlay.hidden=!win&&!!p.motionRig;updateHud();}
+function finish(win){if(!active)return;audio.stopAmbient();audio.stopMusic();audio.play(win?'win':'fail');active=false;state=win?'clear':'fail';if(!win){p.deathAge=0;p.actionState='death';p.motionState='death';}$('title').textContent=win?'MISSION COMPLETE':'MISSION FAILED';$('message').textContent='擊倒敵兵 '+defeated+' 名 · 救援 '+civilians.filter(c=>c.rescued).length+'/'+civilians.length+' · 得分 '+(defeated*100+propsDestroyed*50+rescueScore+streak.bonus+(win?1500:0))+' · 最高連殺 '+streak.best+' · 時間 '+elapsed.toFixed(1)+' 秒';start.textContent='重新挑戰';overlay.hidden=!win&&!!p.motionRig;updateHud();}
 function updateBursts(dt){for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];b.life-=dt;b.m.scale.setScalar(Math.max(1,b.r*(1-b.life/.28)));if(b.art)b.m.material.opacity=Math.max(0,b.life/.28);if(b.life<=0){remove(b.m);bursts.splice(i,1);}}}
 function updateDeath(dt){
  if(state!=='fail'||!p)return;
@@ -327,7 +330,7 @@ function updateDeath(dt){
  r.rig.position.y=-p.y*Math.min(1,p.deathAge/.42);
  if(p.deathAge>=.42)overlay.hidden=false;
 }
-function step(dt){if(p)audio.setListener(p.x,p.y+28);audio.updateAmbient(zone,active,state==='combat',state==='boss');if(!active){updateDeath(dt);updateFallen(dt);if(bursts)updateBursts(dt);updateFX(dt);return;}elapsed+=dt;window.ShanheArcade.tick(streak,dt);p.fire=Math.max(0,p.fire-dt);p.shotVisual=Math.max(0,p.shotVisual-dt);p.meleeVisual=Math.max(0,p.meleeVisual-dt);p.hitVisual=Math.max(0,p.hitVisual-dt);p.roll=Math.max(0,p.roll-dt);p.cool=Math.max(0,p.cool-dt);p.protect=Math.max(0,p.protect-dt);tank.fire=Math.max(0,tank.fire-dt);tank.secondary=Math.max(0,tank.secondary-dt);
+function step(dt){if(p)audio.setListener(p.x,p.y+28);audio.updateAmbient(zone,active,state==='combat',state==='boss');audio.updateMusic(active,state==='boss'?'boss':state==='combat'?'combat':'explore');if(!active){updateDeath(dt);updateFallen(dt);if(bursts)updateBursts(dt);updateFX(dt);return;}elapsed+=dt;window.ShanheArcade.tick(streak,dt);p.fire=Math.max(0,p.fire-dt);p.shotVisual=Math.max(0,p.shotVisual-dt);p.meleeVisual=Math.max(0,p.meleeVisual-dt);p.hitVisual=Math.max(0,p.hitVisual-dt);p.roll=Math.max(0,p.roll-dt);p.cool=Math.max(0,p.cool-dt);p.protect=Math.max(0,p.protect-dt);tank.fire=Math.max(0,tank.fire-dt);tank.secondary=Math.max(0,tank.secondary-dt);
 const move=Number(keys.has('KeyD'))-Number(keys.has('KeyA')),locked=keys.has('ControlLeft')||keys.has('ControlRight'),duck=keys.has('KeyS')&&p.grounded&&!p.mounted;
 if(move&&!p.roll)p.face=move;
 if(edge.has('KeyF')&&tank.hp>0){if(p.mounted){p.mounted=false;p.x=clamp(tank.x-60,15,limit()-15);p.y=tank.y;p.vy=tank.vy;p.grounded=tank.y===0;p.platform=null;p.dropId=null;p.protect=.5;}else if(dist(p.x-tank.x,p.y-tank.y)<=70&&!p.roll){p.mounted=true;tank.face=p.face;p.vy=0;p.platform=null;p.dropId=null;}}

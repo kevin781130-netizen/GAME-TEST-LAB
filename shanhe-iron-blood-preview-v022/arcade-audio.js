@@ -6,10 +6,12 @@ function createAudio(host){
  let ctx=null,master=null,noise=null,volume=.45,muted=false,played=0,dropped=0,pending=null,error=false,ambient=null,ambientEnabled=true,listenerX=0,listenerY=0,duckUntil=0,mixAt=-Infinity,mixKey="",ambientLevel=0;
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const hidden=()=>!!host.document?.hidden;
+ const music=host.ShanheMusic.create();
+ function updateMusic(active,mode){music.update(ctx,master,active&&!!ready(),mode,!!ctx&&ctx.currentTime<duckUntil);}
  function spatial(x,y){if(!Number.isFinite(x))return {pan:0,gain:1};const dx=x-listenerX,dy=Number.isFinite(y)?y-listenerY:0;return {pan:clamp(dx/320,-1,1)*.85,gain:1/(1+(Math.hypot(dx,dy)/320)**2)};}
  function setListener(x,y){if(Number.isFinite(x))listenerX=x;if(Number.isFinite(y))listenerY=y;}
  function stopAmbient(){const a=ambient;ambient=null;ambientLevel=0;mixKey="";mixAt=-Infinity;if(!a)return;for(const s of a.sources){try{s.stop();}catch{}}for(const n of a.nodes){try{n.disconnect();}catch{}}}
- function clear(){for(const v of [...voices]){try{v.stop();}catch{}v.done();}last.clear();stopAmbient();duckUntil=0;}
+ function clear(){for(const v of [...voices]){try{v.stop();}catch{}v.done();}last.clear();stopAmbient();music.stop();duckUntil=0;}
  function gain(){if(master&&ctx)master.gain.setTargetAtTime(muted?0:volume*.55,ctx.currentTime,.015);}
  function unlock(){if(muted||hidden())return Promise.resolve(false);if(pending)return pending;try{if(!ctx){const C=host.AudioContext||host.webkitAudioContext;if(!C)return Promise.resolve(false);ctx=new C();master=ctx.createGain();const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.ratio.value=12;master.connect(limiter);limiter.connect(ctx.destination);master.gain.value=volume*.55;noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.5),ctx.sampleRate);const data=noise.getChannelData(0);let seed=1937;for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[i]=(seed/4294967296)*2-1;}}if(ctx.state==="running")return Promise.resolve(true);pending=Promise.resolve(ctx.resume()).then(()=>ctx.state==="running",()=>false).finally(()=>{pending=null;});return pending;}catch{error=true;return Promise.resolve(false);}}
  function ready(){return !muted&&volume>0&&ctx?.state==="running"&&master&&noise&&!error&&!hidden();}
@@ -19,8 +21,8 @@ function createAudio(host){
  function setMuted(v){muted=!!v;if(muted)clear();gain();}
  function setVolume(v){if(Number.isFinite(v)){volume=clamp(v,0,1);if(!volume)clear();gain();}}
  function setAmbientEnabled(v){ambientEnabled=!!v;if(!ambientEnabled)stopAmbient();}
- function stats(){return {supported:!!(host.AudioContext||host.webkitAudioContext),state:error?"error":ctx?.state||"locked",muted,volume,active:voices.size,capacity:cap,played,dropped,ambientEnabled,ambientSources:ambient?2:0,ambientLevel};}
- return {unlock,play,clear,setMuted,setVolume,stats,setListener,spatial,updateAmbient,setAmbientEnabled,stopAmbient};
+ function stats(){return {supported:!!(host.AudioContext||host.webkitAudioContext),state:error?"error":ctx?.state||"locked",muted,volume,active:voices.size,capacity:cap,played,dropped,ambientEnabled,ambientSources:ambient?2:0,ambientLevel,music:music.stats()};}
+ return {unlock,play,clear,setMuted,setVolume,stats,setListener,spatial,updateAmbient,setAmbientEnabled,stopAmbient,updateMusic,setMusicEnabled:music.setEnabled,setMusicVolume:music.setVolume,stopMusic:music.stop};
 }
 window.ShanheAudio=createAudio(window);
 })();
