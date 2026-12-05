@@ -16,8 +16,8 @@ const advance=function advance(o,dt,platforms){
  else if(next<=0){o.y=0;o.vy=0;o.grounded=true;o.platform=null;o.dropId=null;}
  else{o.y=next;o.grounded=false;o.platform=null;}
 };
-function build(parent,box,group){
- for(const p of layout){
+function build(parent,box,group,items=layout){
+ for(const p of items){
   const width=p.x2-p.x1,g=group(parent,(p.x1+p.x2)/2,0,0),style=p.style;
   const palette=style==='wood'?[0x534838,0x927952,0xc8ab74]:style==='stone'?[0x5d6255,0x969781,0xc7bea0]:style==='sandbag'?[0x555344,0x878168,0xbdb28c]:[0x414b46,0x6b776c,0xa8ad93];
   const [dark,mid,light]=palette,deck=style==='stone'?14:10;

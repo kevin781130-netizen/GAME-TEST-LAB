@@ -13,8 +13,8 @@ function current(p){return p.special?.[p.selectedWeapon]>0?p.selectedWeapon:p.am
 function ammo(p){const id=current(p);return id==='default'?-1:id==='machine_gun'?p.ammo:p.special[id];}
 function consume(p,id){if(id==='machine_gun'){if(--p.ammo<=0)p.ammo=-1;}else if(id!=='default'){p.special[id]=Math.max(0,p.special[id]-1);if(!p.special[id])p.selectedWeapon='base';}}
 function cycle(p){const options=['base',...['shotgun','flame','rocket'].filter(id=>p.special[id]>0)];p.selectedWeapon=options[(options.indexOf(p.selectedWeapon)+1)%options.length];return current(p);}
-function build(world,box,group,platforms){
- return locations.map(s=>{const floor=platforms.find(p=>p.id===s.platform),w=specs[s.id],root=group(world,s.x,floor.y,17);
+function build(world,box,group,platforms,items=locations){
+ return items.map(s=>{const floor=platforms.find(p=>p.id===s.platform),w=specs[s.id],root=group(world,s.x,floor.y,17);
   box(root,0,10,0,27,20,4,0x393a30);box(root,0,10,3,23,16,2,w.color);box(root,0,3,4,23,3,1,0x34392f);
   const marker=group(root,0,27,4);box(marker,0,0,0,14,14,1,0x30392e);
   if(s.id==='shotgun'){box(marker,0,0,2,10,3,1,0xf4ddb0);box(marker,0,5,2,10,2,1,0xf4ddb0);}

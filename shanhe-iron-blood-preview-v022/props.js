@@ -13,8 +13,8 @@ const layout=[
 {id:'barrel-catwalk',type:'barrel',x:2035,floor:98,width:22,height:34,hp:25,radius:110},
 {id:'ammo-rail',type:'ammo',x:2400,floor:92,width:30,height:36,hp:25,drop:120}
 ];
-function build(T,parent,flatBox,group){
- return layout.map(spec=>{
+function build(T,parent,flatBox,group,items=layout){
+ return items.map(spec=>{
   const root=group(parent,spec.x,spec.floor,0),h=spec.height,w=spec.width;
   if(spec.type==='barrel'){
    const geo=new T.CylinderGeometry(w*.47,w*.47,h,14),body=new T.Mesh(geo,new T.MeshBasicMaterial({color:0x59634a}));body.position.set(0,h/2,15);root.add(body);

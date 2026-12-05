@@ -6,8 +6,8 @@ const layout=[
  {id:'bridge-rescue',name:'橋梁工人',x:1328,platform:'bridge-high',reward:'health',amount:30,color:0x637e83},
  {id:'rail-rescue',name:'鐵道工人',x:2220,platform:'rail-perch',reward:'grenade',amount:3,color:0x9c795b}
 ];
-function create(world,box,group,platforms){
- return layout.map(s=>{
+function create(world,box,group,platforms,items=layout){
+ return items.map(s=>{
   const floor=platforms.find(p=>p.id===s.platform);
   if(!floor||s.x<floor.x1+10||s.x>floor.x2-10)throw Error('Invalid rescue surface: '+s.id);
   const root=group(world,s.x,floor.y,0);
