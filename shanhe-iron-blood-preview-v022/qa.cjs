@@ -102,6 +102,21 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.evaluate(()=>{window.__mockPad={id:'CI standard pad',index:0,mapping:'standard',connected:true,axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};});await wait(()=>window.__shanheQA.snapshot().gamepad.status==='ready');await button(9,true);await wait(()=>window.__shanheQA.snapshot().gamepad.status==='release');assert.equal((await snap()).p.x,160);await button(9,false);await wait(()=>window.__shanheQA.snapshot().gamepad.status==='ready');
  await page.evaluate(()=>{delete navigator.getGamepads;delete window.__mockPad;});
  });
+ await check('touch controls: simultaneous movement and firing, pointer release and cancellation',async()=>{
+ await page.keyboard.press('KeyR');await wait(()=>window.__shanheQA.snapshot().active);
+ await page.locator('#touchEnabled').check();await page.locator('#touchPanel').waitFor({state:'visible'});
+ const pointer=async(key,type,id)=>page.evaluate(({key,type,id})=>{document.querySelector('#touchPanel [data-key="'+key+'"]').dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:id,pointerType:'touch',button:0,buttons:type==='pointerdown'?1:0}));},{key,type,id});
+ const x=(await snap()).p.x,shots=(await snap()).impact.events.shot;
+ await pointer('KeyD','pointerdown',101);await pointer('KeyJ','pointerdown',102);
+ await wait(()=>{const s=window.__shanheQA.snapshot();return s.touch.pointers===2&&s.gamepad.combined.includes('KeyD')&&s.gamepad.combined.includes('KeyJ');});
+ await page.waitForFunction(({x,shots})=>{const s=window.__shanheQA.snapshot();return s.p.x>x+10&&s.impact.events.shot>shots;},{x,shots});
+ await page.keyboard.down('KeyD');await pointer('KeyD','pointerup',101);await wait(()=>{const s=window.__shanheQA.snapshot();return !s.touch.held.includes('KeyD')&&s.gamepad.combined.includes('KeyD');});await page.keyboard.up('KeyD');
+ await pointer('KeyJ','pointercancel',102);await wait(()=>{const s=window.__shanheQA.snapshot();return s.touch.pointers===0&&!s.gamepad.combined.includes('KeyJ');});
+ await pointer('Space','pointerdown',103);await wait(()=>window.__shanheQA.snapshot().p.y>5);await pointer('Space','lostpointercapture',103);await wait(()=>window.__shanheQA.snapshot().touch.pointers===0);
+ await pointer('KeyA','pointerdown',104);await page.evaluate(()=>window.dispatchEvent(new Event('blur')));await wait(()=>{const s=window.__shanheQA.snapshot();return !s.touch.held.length&&!s.gamepad.combined.includes('KeyA');});
+ await page.locator('#touchEnabled').uncheck();assert(await page.locator('#touchPanel').isHidden());
+ await page.locator('#touchEnabled').check();await pointer('KeyR','pointerdown',105);await wait(()=>window.__shanheQA.snapshot().p.x===160);await pointer('KeyR','pointerup',105);await page.locator('#touchEnabled').uncheck();
+ });
  await check('no uncaught browser or asset errors',async()=>assert.deepEqual(report.errors,[]));
  report.status='PASS';
  }catch(e){report.status='FAIL';report.errors.push(e.stack||String(e));console.error(e.stack||String(e));if(page)await page.screenshot({path:path.join(resultDir,'failure.png')}).catch(()=>{});process.exitCode=1;}

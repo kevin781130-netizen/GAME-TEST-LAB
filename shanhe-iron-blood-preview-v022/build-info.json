@@ -1,7 +1,7 @@
 {
-  "version": "0.42",
-  "release": "ART-47",
-  "previous_release": "ART-46",
+  "version": "0.43",
+  "release": "ART-48",
+  "previous_release": "ART-47",
   "features": [
     "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
     "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
@@ -20,11 +20,12 @@
     "Presentation-only cinematic cue timeline for both bosses: entrance banner, destroyed component settling and tilt, victory medal and score, reduced-motion support; no changes to combat timing, damage, collision or control gates",
     "Schema-v1 browser-local campaign checkpoint with character, mission unlock, committed score, explicit resume from mission start, corrupt/blocked storage fallback and no duplicate completion credit",
     "Three difficulty profiles; persistent local mission unlock and separated campaign, mission and practice best scores; unlocked standalone practice does not overwrite campaign checkpoint",
-    "Standard Gamepad API mapping, 0.45 axis deadzone, neutral arming after reconnect/reset, edge-triggered actions, merged keyboard input and focus/disconnect cleanup"
+    "Standard Gamepad API mapping, 0.45 axis deadzone, neutral arming after reconnect/reset, edge-triggered actions, merged keyboard input and focus/disconnect cleanup",
+    "Multi-pointer touch controls, directional and combat buttons, coarse-pointer auto enable with manual toggle, unified input state, pointer capture/release/cancel and focus cleanup"
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
-  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 has independent terrain and seven original vector environment assets; remaining props, characters, effects and collision rules are shared. No new historical narrative. Browser-local checkpoint only; no mid-mission save, cloud sync, or cross-device unlock. Gamepad support requires browser standard mapping and a focused page; physical controller and OS compatibility are not yet verified; menu remains keyboard/mouse.",
+  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 has independent terrain and seven original vector environment assets; remaining props, characters, effects and collision rules are shared. No new historical narrative. Browser-local checkpoint only; no mid-mission save, cloud sync, or cross-device unlock. Gamepad support requires browser standard mapping and a focused page; physical controller and OS compatibility are not yet verified; menu remains keyboard/mouse. Touch interface is an in-browser prototype; actual iOS/Android touch hardware, portrait/landscape ergonomics and physical playtesting remain pending.",
   "validation": {
     "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
     "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; alpha crop yields 157px visible height (1px top trim, 2px sole margin)",
@@ -32,8 +33,8 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-47",
-    "pages_deployment": "NOT_DEPLOYED for ART-47",
+    "browser_qa": "NOT_RUN for ART-48",
+    "pages_deployment": "NOT_DEPLOYED for ART-48",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
     "metadata_revision_qa": "NOT_RUN",
     "manual_playtest": "PENDING",
@@ -43,7 +44,7 @@
     "historical_pages_deployment_run_id": 47402336443,
     "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported",
     "music_mock_checks": "PASS: 13 checks: inactive silent, explore, ducking, bar transition deferred, combat transition, no backlog, boss transition, voice cap, toggle cleanup, resume, zero volume, reset cleanup, suspended silent",
-    "audio_native_qa": "NOT_RUN for ART-47",
+    "audio_native_qa": "NOT_RUN for ART-48",
     "art37_ci": {
       "run_id": 47509998526,
       "commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
@@ -104,9 +105,16 @@
       "result": "45/45 PASS"
     },
     "gamepad_mock": "16/16 PASS",
-    "gamepad_browser": "NOT_RUN; injected standard Gamepad API regression added, no physical hardware"
+    "gamepad_browser": "NOT_RUN; injected standard Gamepad API regression added, no physical hardware",
+    "historical_art47_ci": {
+      "commit": "df20918aea5ba1341923477f3bc9bb77ea2f1585",
+      "run_id": 47521554316,
+      "result": "46/46 PASS"
+    },
+    "touch_mock": "13/13 PASS",
+    "touch_browser": "NOT_RUN; synthetic PointerEvent regression added; no physical device"
   },
-  "metadata_revision": "ART-47",
-  "source_commit": "b0c1d2f2552b9c1f16c36d6a21d606c6842b7eb6",
+  "metadata_revision": "ART-48",
+  "source_commit": "df20918aea5ba1341923477f3bc9bb77ea2f1585",
   "source_commit_role": "parent baseline"
 }
