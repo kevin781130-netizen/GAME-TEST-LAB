@@ -14,7 +14,7 @@
     "Persisted real Chromium audio acceptance suite; keyboard focus regression fix; dedicated audio CI job and full existing regression gate",
     "ART-38 returns focus to playfield after committed settings changes and retry; isolated pose-lab audio fixture, explicit reset before wave progression and regression for Space after checkbox changes"
   ],
-  "browser_test": "NOT_RUN",
+  "browser_test": "PASS: 43/43 on ART-38 source",
   "production_approved": false,
   "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality.",
   "validation": {
@@ -24,10 +24,10 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-38",
-    "pages_deployment": "NOT_DEPLOYED for ART-38",
+    "browser_qa": "PASS: 28/28",
+    "pages_deployment": "PENDING on ART-39 publication commit",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
-    "metadata_revision_qa": "NOT_RUN",
+    "metadata_revision_qa": "PENDING on ART-39 publication commit",
     "manual_playtest": "PENDING",
     "historical_browser_qa_commit": "fb2a60b17f3c647c62ed310d2731385e34753de0",
     "historical_browser_qa_run_id": 47402338325,
@@ -35,7 +35,7 @@
     "historical_pages_deployment_run_id": 47402336443,
     "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported",
     "music_mock_checks": "PASS: 13 checks: inactive silent, explore, ducking, bar transition deferred, combat transition, no backlog, boss transition, voice cap, toggle cleanup, resume, zero volume, reset cleanup, suspended silent",
-    "audio_native_qa": "NOT_RUN; 15 native Chromium checks defined",
+    "audio_native_qa": "PASS: 15/15; 18 real Web Audio SFX profiles; 12 retries with one context and all sources released",
     "art37_ci": {
       "run_id": 47509998526,
       "commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
@@ -43,9 +43,13 @@
       "audio_pass_before_failure": 9,
       "audio_failure": "pose lab required",
       "browser_failure": "tank Space jump timeout (qa.cjs line 46)"
-    }
+    },
+    "browser_qa_commit": "c244c7ce6a97987bc241b421cf53c0d301dd5b22",
+    "browser_qa_run_id": 47510723206,
+    "audio_native_qa_commit": "c244c7ce6a97987bc241b421cf53c0d301dd5b22",
+    "audio_native_qa_run_id": 47510723206
   },
-  "metadata_revision": "ART-33",
-  "source_commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
-  "source_commit_role": "parent baseline; not the current commit"
+  "metadata_revision": "ART-39",
+  "source_commit": "c244c7ce6a97987bc241b421cf53c0d301dd5b22",
+  "source_commit_role": "CI-verified gameplay and audio source; ART-39 metadata only"
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "manual-playtest-candidate",
   "version": "0.34",
-  "source_commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
+  "source_commit": "c244c7ce6a97987bc241b421cf53c0d301dd5b22",
   "entrypoint": "index.html",
   "assets": {
     "actions.js": "22ed3617b86b447327198a3853b698eee7cf7ea1",
@@ -47,7 +47,7 @@
     "assets/weapon_shotgun.svg": "a882be89e2064a617eb506aca4e4ed1d88ce4940",
     "assets/zhao_tieshan.webp": "c3319c6eebcc9b4ef21d1996b87609c9a43f890f",
     "audio-qa.cjs": "8bb42be5a067f5bb2b61625099fe30ea76e930fa",
-    "build-info.json": "7e5838ad275d4d9c30d033204503886d611bf991",
+    "build-info.json": "2fcb616251bbd75c532124e66867692a855d45e5",
     "crouch.js": "6da24a612c68749b39364971261ef472ca0b2572",
     "enemy-motion.js": "4e11e1ad7d0c7565553696a8413556a1b4c65514",
     "enemy-navigation.js": "8f3c0b0c51792fd2391baa91fb72b7ca5b6894fd",
@@ -65,12 +65,14 @@
     "rescue.js": "5768f00bc6856f982096aac3cd939ee7f7b19441",
     "weapons.js": "136cba34bf8fbb19e07161f15acfb98b3590534e"
   },
-  "browser_verified": false,
+  "browser_verified": true,
   "production_approved": false,
-  "qa": "NOT_RUN",
+  "qa": "PASS: 43/43 at ART-38 source; publication metadata commit pending CI",
   "release": "ART-38",
-  "metadata_revision": "ART-33",
+  "metadata_revision": "ART-39",
   "manual_playtest": "PENDING",
   "hash_algorithm": "git-blob-sha1",
-  "source_commit_role": "parent baseline"
+  "source_commit_role": "CI-verified gameplay and audio source",
+  "browser_verified_commit": "c244c7ce6a97987bc241b421cf53c0d301dd5b22",
+  "qa_run_id": 47510723206
 }
