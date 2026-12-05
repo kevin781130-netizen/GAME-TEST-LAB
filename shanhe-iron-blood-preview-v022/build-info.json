@@ -1,7 +1,7 @@
 {
-  "version": "0.39",
-  "release": "ART-44",
-  "previous_release": "ART-43",
+  "version": "0.40",
+  "release": "ART-45",
+  "previous_release": "ART-44",
   "features": [
     "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
     "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
@@ -17,11 +17,12 @@
     "Mission 2 has independent 14-platform map, 12 destructibles, three rescue and weapon locations, new gates and perches, repositioned tank/supply crate and rearranged scenery; shared physics",
     "Seven original SVG mission-2 environment assets: dusk sky, distant ridge, damaged outpost, checkpoint, steel bridge, industrial fortress and road; mission-specific material selection and bounded atmosphere tint",
     "Mission 2 heavy armored train with four original component SVGs, twin cannon presentation, locked aiming warnings, phase-specific 2/5/7/3-shot arcade patterns and recovery intervals; first mission boss logic preserved",
-    "Presentation-only cinematic cue timeline for both bosses: entrance banner, destroyed component settling and tilt, victory medal and score, reduced-motion support; no changes to combat timing, damage, collision or control gates"
+    "Presentation-only cinematic cue timeline for both bosses: entrance banner, destroyed component settling and tilt, victory medal and score, reduced-motion support; no changes to combat timing, damage, collision or control gates",
+    "Schema-v1 browser-local campaign checkpoint with character, mission unlock, committed score, explicit resume from mission start, corrupt/blocked storage fallback and no duplicate completion credit"
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
-  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 has independent terrain and seven original vector environment assets; remaining props, characters, effects and collision rules are shared. No new historical narrative or persistent save.",
+  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 has independent terrain and seven original vector environment assets; remaining props, characters, effects and collision rules are shared. No new historical narrative. Browser-local checkpoint only; no mid-mission save, cloud sync, or permanent unlock after starting a replacement campaign.",
   "validation": {
     "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
     "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; alpha crop yields 157px visible height (1px top trim, 2px sole margin)",
@@ -29,8 +30,8 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-44",
-    "pages_deployment": "NOT_DEPLOYED for ART-44",
+    "browser_qa": "NOT_RUN for ART-45",
+    "pages_deployment": "NOT_DEPLOYED for ART-45",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
     "metadata_revision_qa": "NOT_RUN",
     "manual_playtest": "PENDING",
@@ -40,7 +41,7 @@
     "historical_pages_deployment_run_id": 47402336443,
     "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported",
     "music_mock_checks": "PASS: 13 checks: inactive silent, explore, ducking, bar transition deferred, combat transition, no backlog, boss transition, voice cap, toggle cleanup, resume, zero volume, reset cleanup, suspended silent",
-    "audio_native_qa": "NOT_RUN for ART-44",
+    "audio_native_qa": "NOT_RUN for ART-45",
     "art37_ci": {
       "run_id": 47509998526,
       "commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
@@ -80,9 +81,16 @@
       "result": "44/44 PASS"
     },
     "cinematic_logic_static": "11/11 PASS",
-    "cinematic_visual_qa": "NOT_RUN; entrance, broken-part pose, victory and reset checks added to campaign regression"
+    "cinematic_visual_qa": "NOT_RUN; entrance, broken-part pose, victory and reset checks added to campaign regression",
+    "historical_art44_ci": {
+      "commit": "8a8f1d8ac4330700903f26d76b655ae2588f8578",
+      "run_id": 47518549773,
+      "result": "44/44 PASS"
+    },
+    "checkpoint_mock": "12/12 PASS: storage state, unlock, reload, completed record, malformed and denied storage",
+    "checkpoint_browser": "NOT_RUN; reload and resume integrated into campaign regression"
   },
-  "metadata_revision": "ART-44",
-  "source_commit": "b366d9d8a5cad2d25a0324e1e419ed945470b66a",
+  "metadata_revision": "ART-45",
+  "source_commit": "8a8f1d8ac4330700903f26d76b655ae2588f8578",
   "source_commit_role": "parent baseline"
 }
