@@ -87,6 +87,21 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.locator('#difficultySelect').selectOption('easy');await page.click('#start');await wait(()=>window.__shanheQA.snapshot().active);s=await snap();assert.equal(s.campaign.difficulty,'easy');assert.equal(s.campaign.mission,1);assert.equal(s.campaign.practice,false);assert.equal(s.checkpoint.record.difficulty,'easy');
  await page.reload({waitUntil:'load'});await page.locator('#continueCampaign:not([disabled])').waitFor({state:'visible'});await page.click('#continueCampaign');await wait(()=>window.__shanheQA.snapshot().active);assert.equal((await snap()).campaign.difficulty,'easy');
  });
+ await check('standard gamepad movement, jump, fire, keyboard coexistence and disconnect',async()=>{
+ await page.keyboard.press('KeyR');await wait(()=>window.__shanheQA.snapshot().active);
+ await page.evaluate(()=>{window.__mockPad={id:'CI standard pad',index:0,mapping:'standard',connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.__mockPad]});});
+ const button=async(i,pressed)=>page.evaluate(({i,pressed})=>{window.__mockPad.buttons[i]={pressed,value:pressed?1:0};},{i,pressed});
+ const axis=async(x,y=0)=>page.evaluate(({x,y})=>{window.__mockPad.axes=[x,y,0,0];},{x,y});
+ await wait(()=>window.__shanheQA.snapshot().gamepad.status==='ready');
+ const startX=(await snap()).p.x;await axis(.1);await page.waitForTimeout(100);assert.equal((await snap()).p.x,startX);
+ await axis(.8);await wait(()=>window.__shanheQA.snapshot().gamepad.held.includes('KeyD'));await page.waitForFunction(x=>window.__shanheQA.snapshot().p.x>x+16,startX);
+ await page.keyboard.down('KeyD');await axis(0);await wait(()=>{const s=window.__shanheQA.snapshot().gamepad;return s.held.length===0&&s.combined.includes('KeyD');});await page.keyboard.up('KeyD');await wait(()=>!window.__shanheQA.snapshot().gamepad.combined.includes('KeyD'));
+ await button(0,true);await wait(()=>window.__shanheQA.snapshot().p.y>6);await button(0,false);await wait(()=>window.__shanheQA.snapshot().p.grounded);
+ const shots=(await snap()).impact.events.shot;await button(2,true);await page.waitForFunction(n=>window.__shanheQA.snapshot().impact.events.shot>n,shots);await button(2,false);
+ await axis(-.8);await wait(()=>window.__shanheQA.snapshot().gamepad.held.includes('KeyA'));await page.evaluate(()=>{window.__mockPad=null;});await wait(()=>{const g=window.__shanheQA.snapshot().gamepad;return g.status==='disconnected'&&!g.combined.includes('KeyA');});
+ await page.evaluate(()=>{window.__mockPad={id:'CI standard pad',index:0,mapping:'standard',connected:true,axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};});await wait(()=>window.__shanheQA.snapshot().gamepad.status==='ready');await button(9,true);await wait(()=>window.__shanheQA.snapshot().gamepad.status==='release');assert.equal((await snap()).p.x,160);await button(9,false);await wait(()=>window.__shanheQA.snapshot().gamepad.status==='ready');
+ await page.evaluate(()=>{delete navigator.getGamepads;delete window.__mockPad;});
+ });
  await check('no uncaught browser or asset errors',async()=>assert.deepEqual(report.errors,[]));
  report.status='PASS';
  }catch(e){report.status='FAIL';report.errors.push(e.stack||String(e));console.error(e.stack||String(e));if(page)await page.screenshot({path:path.join(resultDir,'failure.png')}).catch(()=>{});process.exitCode=1;}
