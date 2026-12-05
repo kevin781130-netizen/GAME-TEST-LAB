@@ -50,9 +50,9 @@ function create(T,parent,cache){
  return {decorated,root,fog,plumes,shadows,specks};
 }
 function update(a,state){
- if(!a)return;const {time,camX,player,tank,enemies,boss,crate}=state,t=Number.isFinite(time)?time:0;
- for(let i=0;i<a.fog.length;i++){const m=a.fog[i];m.position.x=160+i*420+(camX-480)*.18+Math.sin(t*.25+i)*35;m.position.y=95+(i%3)*22+Math.sin(t*.32+i)*7;}
- for(let i=0;i<a.plumes.length;i++){const m=a.plumes[i],phase=(t*.22+i*.19)%1;m.position.x=2230+(i%2)*310+phase*75;m.position.y=200+phase*130;m.scale.set(65+phase*80,75+phase*80,1);m.material.opacity=.52*(1-phase);}
+ if(!a)return;const {time,camX,player,tank,enemies,boss,crate,mission}=state,t=Number.isFinite(time)?time:0,rail=mission==='rail-fire';
+ for(let i=0;i<a.fog.length;i++){const m=a.fog[i];m.position.x=160+i*420+(camX-480)*.18+Math.sin(t*.25+i)*35;m.position.y=95+(i%3)*22+Math.sin(t*.32+i)*7;m.material.color.setHex(rail?0xd2ae8d:0xffffff);m.material.opacity=rail?.52:.44;}
+ for(let i=0;i<a.plumes.length;i++){const m=a.plumes[i],phase=(t*.22+i*.19)%1;m.position.x=(rail?[745,2120,2540][i%3]:2230+(i%2)*310)+phase*75;m.position.y=200+phase*130;m.scale.set(65+phase*80,75+phase*80,1);m.material.color.setHex(rail?0xa99587:0xffffff);m.material.opacity=(rail?.64:.52)*(1-phase);}
  const actors=[];
  if(player&&!player.mounted)actors.push([player.x,player.y,32,player.platform?player.y:0]);
  if(tank&&tank.hp>0)actors.push([tank.x,tank.y,83]);

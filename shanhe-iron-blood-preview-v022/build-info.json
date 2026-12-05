@@ -1,7 +1,7 @@
 {
-  "version": "0.36",
-  "release": "ART-41",
-  "previous_release": "ART-40",
+  "version": "0.37",
+  "release": "ART-42",
+  "previous_release": "ART-41",
   "features": [
     "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
     "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
@@ -14,11 +14,12 @@
     "Persisted real Chromium audio acceptance suite; keyboard focus regression fix; dedicated audio CI job and full existing regression gate",
     "ART-38 returns focus to playfield after committed settings changes and retry; isolated pose-lab audio fixture, explicit reset before wave progression and regression for Space after checkbox changes",
     "Second mission with 12 enemies, 200/280/360 HP boss, dusk tint, session-only campaign progression, cumulative score and retry without double counting",
-    "Mission 2 has independent 14-platform map, 12 destructibles, three rescue and weapon locations, new gates and perches, repositioned tank/supply crate and rearranged scenery; shared physics"
+    "Mission 2 has independent 14-platform map, 12 destructibles, three rescue and weapon locations, new gates and perches, repositioned tank/supply crate and rearranged scenery; shared physics",
+    "Seven original SVG mission-2 environment assets: dusk sky, distant ridge, damaged outpost, checkpoint, steel bridge, industrial fortress and road; mission-specific material selection and bounded atmosphere tint"
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
-  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 uses separate terrain and encounter configuration with existing art assets and shared collision rules; no new historical narrative or persistent save.",
+  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 has independent terrain and seven original vector environment assets; remaining props, characters, effects and collision rules are shared. No new historical narrative or persistent save.",
   "validation": {
     "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
     "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; alpha crop yields 157px visible height (1px top trim, 2px sole margin)",
@@ -26,10 +27,10 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-41",
-    "pages_deployment": "NOT_DEPLOYED for ART-41",
+    "browser_qa": "NOT_RUN for ART-42",
+    "pages_deployment": "NOT_DEPLOYED for ART-42",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
-    "metadata_revision_qa": "PENDING on ART-39 publication commit",
+    "metadata_revision_qa": "NOT_RUN",
     "manual_playtest": "PENDING",
     "historical_browser_qa_commit": "fb2a60b17f3c647c62ed310d2731385e34753de0",
     "historical_browser_qa_run_id": 47402338325,
@@ -37,7 +38,7 @@
     "historical_pages_deployment_run_id": 47402336443,
     "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported",
     "music_mock_checks": "PASS: 13 checks: inactive silent, explore, ducking, bar transition deferred, combat transition, no backlog, boss transition, voice cap, toggle cleanup, resume, zero volume, reset cleanup, suspended silent",
-    "audio_native_qa": "NOT_RUN for ART-41",
+    "audio_native_qa": "NOT_RUN for ART-42",
     "art37_ci": {
       "run_id": 47509998526,
       "commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
@@ -57,9 +58,15 @@
       "run_id": 47513989947,
       "result": "44/44 PASS"
     },
-    "map_layout_static": "PASS: mission 2 bounds, unique IDs, perch/gate references, supported props and reachable pickup elevations; 14 platforms, 12 props, 3 rescues, 3 weapons"
+    "map_layout_static": "PASS: mission 2 bounds, unique IDs, perch/gate references, supported props and reachable pickup elevations; 14 platforms, 12 props, 3 rescues, 3 weapons",
+    "historical_art41_ci": {
+      "commit": "4df1fe03dea3ddf5daec0b2c4523b7505e6bd828",
+      "run_id": 47514834628,
+      "result": "44/44 PASS"
+    },
+    "art_asset_static": "7 SVG assets authored; actual browser texture decode and mission binding checks pending"
   },
-  "metadata_revision": "ART-41",
-  "source_commit": "c7a618f037c249d570f04a15109917f26a498a32",
+  "metadata_revision": "ART-42",
+  "source_commit": "4df1fe03dea3ddf5daec0b2c4523b7505e6bd828",
   "source_commit_role": "parent baseline"
 }

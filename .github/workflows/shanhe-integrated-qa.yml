@@ -1,7 +1,7 @@
 name: Shanhe Integrated WebGL QA
 on:
   push:
-    branches: [main, fix/art-37-audio-acceptance, feat/art-40-campaign-progression, feat/art-41-mission-map]
+    branches: [main, fix/art-37-audio-acceptance, feat/art-40-campaign-progression, feat/art-41-mission-map, feat/art-42-rail-fire-art]
     paths:
       - 'shanhe-iron-blood-preview/**'
       - 'shanhe-iron-blood-preview-v022/**'
