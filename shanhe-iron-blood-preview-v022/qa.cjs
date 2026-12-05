@@ -120,6 +120,21 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.locator('#touchEnabled').check();await pointer('KeyR','pointerdown',105);await wait(()=>window.__shanheQA.snapshot().p.x===160);await pointer('KeyR','pointerup',105);await page.locator('#touchEnabled').uncheck();
  });
  await check('mobile portrait/landscape layout, fullscreen and adaptive WebGL viewport',async()=>{await page.setViewportSize({width:390,height:844});await page.locator('#touchEnabled').check();await wait(()=>!document.querySelector('#rotateHint').hidden);let r=await page.locator('#screen').boundingBox();assert(r.width>0&&r.height>0&&r.width/r.height>1.7);await page.setViewportSize({width:844,height:390});await wait(()=>document.querySelector('#rotateHint').hidden);r=await page.locator('#screen').boundingBox();assert(r.width>r.height&&r.width>=480,JSON.stringify(r));let s=await snap();assert(s.quality.ratio>=.75&&s.quality.ratio<=1.5);assert(s.viewport.width>0&&s.viewport.height>0);assert(Math.abs(s.viewport.aspect-s.viewport.width/s.viewport.height)<.001);assert(s.camera.right>s.camera.left);await page.locator('#fullscreenBtn').click();await wait(()=>document.fullscreenElement?.id==='gameStage');assert.equal((await snap()).viewport.fullscreen,true);assert.equal(await page.locator('#fullscreenBtn').textContent(),'退出全螢幕');await page.locator('#fullscreenBtn').click();await wait(()=>!document.fullscreenElement);assert.equal((await snap()).viewport.fullscreen,false);});
+ await check('adaptive atmosphere particle budgets and low-end mobile tier preserve gameplay state',async()=>{
+  const before=await snap();
+  await page.evaluate(()=>window.__shanheQA.setVisualQuality(.8));
+  const low=await snap();assert.equal(low.environment.quality,'low');
+  assert.deepEqual(low.environment.budget,{fog:4,plumes:2,shadows:8,specks:4});
+  assert.equal(low.environment.visibleFog,4);assert.equal(low.environment.visiblePlumes,2);assert.equal(low.environment.visibleSpecks,4);
+  await page.evaluate(()=>window.__shanheQA.setVisualQuality(1.0));
+  const balanced=await snap();assert.equal(balanced.environment.quality,'balanced');
+  assert.deepEqual(balanced.environment.budget,{fog:6,plumes:4,shadows:12,specks:8});
+  await page.evaluate(()=>window.__shanheQA.setVisualQuality(1.25));
+  const high=await snap();assert.equal(high.environment.quality,'high');
+  assert.deepEqual(high.environment.budget,{fog:8,plumes:6,shadows:16,specks:12});
+  assert(high.renderCalls>low.renderCalls,JSON.stringify({low:low.renderCalls,high:high.renderCalls}));
+  assert.equal(low.state,before.state);assert.equal(low.zone,before.zone);assert.equal(low.p.hp,before.p.hp);assert.equal(low.p.x,before.p.x);
+ });
  await check('no uncaught browser or asset errors',async()=>assert.deepEqual(report.errors,[]));
  report.status='PASS';
  }catch(e){report.status='FAIL';report.errors.push(e.stack||String(e));console.error(e.stack||String(e));if(page)await page.screenshot({path:path.join(resultDir,'failure.png')}).catch(()=>{});process.exitCode=1;}

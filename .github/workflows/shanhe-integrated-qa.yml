@@ -1,7 +1,7 @@
 name: Shanhe Integrated WebGL QA
 on:
   push:
-    branches: [main, fix/art-37-audio-acceptance, feat/art-40-campaign-progression, feat/art-41-mission-map, feat/art-42-rail-fire-art, feat/art-43-heavy-boss, feat/art-44-cinematics, feat/art-45-checkpoint, feat/art-46-stage-select, feat/art-47-gamepad, feat/art-48-touch, feat/art-49-mobile-performance]
+    branches: [main, fix/art-37-audio-acceptance, feat/art-40-campaign-progression, feat/art-41-mission-map, feat/art-42-rail-fire-art, feat/art-43-heavy-boss, feat/art-44-cinematics, feat/art-45-checkpoint, feat/art-46-stage-select, feat/art-47-gamepad, feat/art-48-touch, feat/art-49-mobile-performance, feat/art-50-environment-budget]
     paths:
       - 'shanhe-iron-blood-preview/**'
       - 'shanhe-iron-blood-preview-v022/**'

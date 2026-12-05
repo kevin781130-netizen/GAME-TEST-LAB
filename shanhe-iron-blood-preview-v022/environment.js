@@ -47,20 +47,33 @@ function create(T,parent,cache){
  const plumes=Array.from({length:6},(_,i)=>plane(smoke,.65,2230+(i%2)*310,220+i%3*28,-240,88,110));
  const shadows=Array.from({length:16},()=>{const m=plane(shadow,.9,0,1,10,38,9);m.visible=false;return m;});
  const specks=Array.from({length:12},(_,i)=>plane(haze,.18,0,0,-40,5+i%3*2,5+i%3*2));
- return {decorated,root,fog,plumes,shadows,specks};
+ const atmosphere={decorated,root,fog,plumes,shadows,specks,quality:'high',budget:{fog:8,plumes:6,shadows:16,specks:12}};
+ function setQuality(pixelRatio){
+  const level=pixelRatio<.9?'low':pixelRatio<1.15?'balanced':'high';
+  if(atmosphere.quality===level)return atmosphere.budget;
+  const budgets={low:{fog:4,plumes:2,shadows:8,specks:4},balanced:{fog:6,plumes:4,shadows:12,specks:8},high:{fog:8,plumes:6,shadows:16,specks:12}};
+  atmosphere.quality=level;atmosphere.budget=budgets[level];
+  for(let i=0;i<fog.length;i++)fog[i].visible=i<atmosphere.budget.fog;
+  for(let i=0;i<plumes.length;i++)plumes[i].visible=i<atmosphere.budget.plumes;
+  for(let i=0;i<specks.length;i++)specks[i].visible=i<atmosphere.budget.specks;
+  for(let i=atmosphere.budget.shadows;i<shadows.length;i++)shadows[i].visible=false;
+  return atmosphere.budget;
+ }
+ atmosphere.setQuality=setQuality;setQuality(1.5);
+ return atmosphere;
 }
 function update(a,state){
- if(!a)return;const {time,camX,player,tank,enemies,boss,crate,mission}=state,t=Number.isFinite(time)?time:0,rail=mission==='rail-fire';
- for(let i=0;i<a.fog.length;i++){const m=a.fog[i];m.position.x=160+i*420+(camX-480)*.18+Math.sin(t*.25+i)*35;m.position.y=95+(i%3)*22+Math.sin(t*.32+i)*7;m.material.color.setHex(rail?0xd2ae8d:0xffffff);m.material.opacity=rail?.52:.44;}
- for(let i=0;i<a.plumes.length;i++){const m=a.plumes[i],phase=(t*.22+i*.19)%1;m.position.x=(rail?[745,2120,2540][i%3]:2230+(i%2)*310)+phase*75;m.position.y=200+phase*130;m.scale.set(65+phase*80,75+phase*80,1);m.material.color.setHex(rail?0xa99587:0xffffff);m.material.opacity=(rail?.64:.52)*(1-phase);}
+ if(!a)return;const {time,camX,player,tank,enemies,boss,crate,mission}=state,t=Number.isFinite(time)?time:0,rail=mission==='rail-fire',budget=a.budget;
+ for(let i=0;i<budget.fog;i++){const m=a.fog[i];m.position.x=160+i*420+(camX-480)*.18+Math.sin(t*.25+i)*35;m.position.y=95+(i%3)*22+Math.sin(t*.32+i)*7;m.material.color.setHex(rail?0xd2ae8d:0xffffff);m.material.opacity=rail?.52:.44;}
+ for(let i=0;i<budget.plumes;i++){const m=a.plumes[i],phase=(t*.22+i*.19)%1;m.position.x=(rail?[745,2120,2540][i%3]:2230+(i%2)*310)+phase*75;m.position.y=200+phase*130;m.scale.set(65+phase*80,75+phase*80,1);m.material.color.setHex(rail?0xa99587:0xffffff);m.material.opacity=(rail?.64:.52)*(1-phase);}
  const actors=[];
  if(player&&!player.mounted)actors.push([player.x,player.y,32,player.platform?player.y:0]);
  if(tank&&tank.hp>0)actors.push([tank.x,tank.y,83]);
  for(const e of enemies||[]){const feet=e.art?.motion.pose?.feet,planted=feet?.filter(f=>f.y===0),offset=planted?.length?planted.reduce((n,f)=>n+f.x+1.5,0)/planted.length:0;actors.push([e.x+offset*e.face*Math.abs(e.g.scale.x),e.y,e.type==='heavy'?48:35,e.perch?e.y:0]);}
  if(boss)actors.push([2510,0,195]);
  if(crate)actors.push([530,0,27]);
- for(let i=0;i<a.shadows.length;i++){const m=a.shadows[i],actor=actors[i];m.visible=!!actor;if(!actor)continue;const [x,y,w,floor=0]=actor,alt=Math.max(0,y-floor);m.position.set(x,floor-1.5,10);m.scale.set(w*(1+Math.min(alt,180)/400),Math.min(13,Math.max(6,w*.13)),1);m.material.opacity=.88/(1+alt/65);}
- for(let i=0;i<a.specks.length;i++){const m=a.specks[i];m.position.x=camX-480+((i*113+t*9)%960);m.position.y=24+((i*37+Math.sin(t*.7+i)*19+180)%180);}
+ for(let i=0;i<budget.shadows;i++){const m=a.shadows[i],actor=actors[i];m.visible=!!actor;if(!actor)continue;const [x,y,w,floor=0]=actor,alt=Math.max(0,y-floor);m.position.set(x,floor-1.5,10);m.scale.set(w*(1+Math.min(alt,180)/400),Math.min(13,Math.max(6,w*.13)),1);m.material.opacity=.88/(1+alt/65);}
+ for(let i=0;i<budget.specks;i++){const m=a.specks[i];m.position.x=camX-480+((i*113+t*9)%960);m.position.y=24+((i*37+Math.sin(t*.7+i)*19+180)%180);}
 }
 window.ShanheEnvironment={create,update};
 })();

@@ -1,7 +1,7 @@
 {
-  "version": "0.44",
-  "release": "ART-49",
-  "previous_release": "ART-48",
+  "version": "0.45",
+  "release": "ART-50",
+  "previous_release": "ART-49",
   "features": [
     "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
     "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
@@ -22,11 +22,12 @@
     "Three difficulty profiles; persistent local mission unlock and separated campaign, mission and practice best scores; unlocked standalone practice does not overwrite campaign checkpoint",
     "Standard Gamepad API mapping, 0.45 axis deadzone, neutral arming after reconnect/reset, edge-triggered actions, merged keyboard input and focus/disconnect cleanup",
     "Multi-pointer touch controls, directional and combat buttons, coarse-pointer auto enable with manual toggle, unified input state, pointer capture/release/cancel and focus cleanup",
-    "Responsive landscape game stage, safe-area-aware fullscreen presentation, best-effort orientation lock, portrait rotation prompt, aspect-correct camera frustum, adaptive WebGL pixel ratio with hysteresis, low-power mobile renderer and hidden-tab render pause"
+    "Responsive landscape game stage, safe-area-aware fullscreen presentation, best-effort orientation lock, portrait rotation prompt, aspect-correct camera frustum, adaptive WebGL pixel ratio with hysteresis, low-power mobile renderer and hidden-tab render pause",
+    "Adaptive battlefield atmosphere budgets driven by the ART-49 WebGL pixel-ratio governor: low/balanced/high tiers cap fog, smoke plumes, actor shadows and drifting specks; inactive meshes skip per-frame updates and no gameplay state or combat rules change."
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
-  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 has independent terrain and seven original vector environment assets; remaining props, characters, effects and collision rules are shared. No new historical narrative. Browser-local checkpoint only; no mid-mission save, cloud sync, or cross-device unlock. Gamepad support requires browser standard mapping and a focused page; physical controller and OS compatibility are not yet verified; menu remains keyboard/mouse. Touch interface is an in-browser prototype; actual iOS/Android touch hardware, portrait/landscape ergonomics and physical playtesting remain pending. Fullscreen and orientation locking depend on browser support and user activation; physical mobile devices and GPU performance remain unverified.",
+  "limitations": "Generated historical-style game art, not archival uniform reconstruction. Weapon overlays are independently rendered and animated; gameplay AI and combat values are unchanged. Audio is synthesized placeholder SFX; no listening acceptance. ART-35 ambience remains procedural; stereo panning falls back to centered output on unsupported browsers. ART-36 music is an original procedural candidate, not a mastered soundtrack. Headless audio graph validation does not establish physical speaker output or listening quality. Mission 2 has independent terrain and seven original vector environment assets; remaining props, characters, effects and collision rules are shared. No new historical narrative. Browser-local checkpoint only; no mid-mission save, cloud sync, or cross-device unlock. Gamepad support requires browser standard mapping and a focused page; physical controller and OS compatibility are not yet verified; menu remains keyboard/mouse. Touch interface is an in-browser prototype; actual iOS/Android touch hardware, portrait/landscape ergonomics and physical playtesting remain pending. Fullscreen and orientation locking depend on browser support and user activation; physical mobile devices and GPU performance remain unverified. ART-50 atmosphere budgets are synthetic Chromium-validated; physical low-end Android/iOS GPU frame-time and thermal behavior remain unverified.",
   "validation": {
     "source_protagonist_dimensions": "zhao_tieshan 68×256; lin_wanqing 51×256",
     "enemy_texture_dimensions": "3/3 WebP 112×160 with alpha; alpha crop yields 157px visible height (1px top trim, 2px sole margin)",
@@ -34,8 +35,8 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-49",
-    "pages_deployment": "NOT_DEPLOYED for ART-49",
+    "browser_qa": "NOT_RUN for ART-50",
+    "pages_deployment": "NOT_DEPLOYED for ART-50",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
     "metadata_revision_qa": "NOT_RUN",
     "manual_playtest": "PENDING",
@@ -45,7 +46,7 @@
     "historical_pages_deployment_run_id": 47402336443,
     "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported",
     "music_mock_checks": "PASS: 13 checks: inactive silent, explore, ducking, bar transition deferred, combat transition, no backlog, boss transition, voice cap, toggle cleanup, resume, zero volume, reset cleanup, suspended silent",
-    "audio_native_qa": "NOT_RUN for ART-49",
+    "audio_native_qa": "NOT_RUN for ART-50",
     "art37_ci": {
       "run_id": 47509998526,
       "commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
@@ -121,9 +122,17 @@
     },
     "resolution_governor": "10/10 deterministic assertions",
     "responsive_browser": "NOT_RUN; portrait/landscape and fullscreen Chromium regression added",
-    "mobile_hardware": "PENDING physical iOS/Android and GPU validation"
+    "mobile_hardware": "PENDING physical iOS/Android and GPU validation",
+    "historical_art49_ci": {
+      "commit": "cd6c850f89a9ca6414cdbf9292bfb7eec2ab4172",
+      "run_id": 47526111992,
+      "result": "BROWSER PASS; AUDIO PASS"
+    },
+    "environment_quality_budget": "NOT_RUN; low/balanced/high budgets and draw-call regression added",
+    "synthetic_low_end_mobile": "NOT_RUN; low-tier atmosphere and unchanged gameplay-state regression added",
+    "physical_mobile_gpu": "PENDING low-end Android/iOS hardware"
   },
-  "metadata_revision": "ART-49",
-  "source_commit": "c11477827311b96906712fa5bf298e71478ed153",
+  "metadata_revision": "ART-50",
+  "source_commit": "cd6c850f89a9ca6414cdbf9292bfb7eec2ab4172",
   "source_commit_role": "parent baseline"
 }
