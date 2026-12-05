@@ -1,12 +1,13 @@
 /* ART-30: protagonist-matched infantry cutouts; shared height and narrowed side-profile scale. */
 (() => {
 'use strict';
+const BODY_HEIGHT=56,UPPER_RATIO=.57,UPPER_HEIGHT=BODY_HEIGHT*UPPER_RATIO,HIP_HEIGHT=BODY_HEIGHT-UPPER_HEIGHT;
 const pose=function pose(type,mode,t,hit=0,attack=0){
  const f=type==="charger"?15:type==="heavy"?7:11,step=type==="charger"?6:type==="heavy"?3.5:4.8;
  const jumping=mode==="jump",a=mode==="move"?Math.sin(t*f):0;
  const feet=jumping?[{x:-5,y:5},{x:5,y:5}]:[{x:-4+a*step,y:Math.max(0,a)*2.8},{x:4-a*step,y:Math.max(0,-a)*2.8}];
  const h=Math.max(0,Math.min(1,hit/.14)),k=Math.max(0,Math.min(1,attack/.18));
- return {feet,hip:20+(jumping?2.5:0)-(mode==="wind"?1.2:0)-(mode==="move"?Math.abs(a)*.8:0),lean:(jumping?-.11:mode==="move"?-.075:mode==="wind"?-.12:0)+h*.15+k*(type==="charger"?-.22:.085),recoil:k*2.5,tint:h,attack:k};
+ return {feet,hip:HIP_HEIGHT+(jumping?2.5:0)-(mode==="wind"?1.2:0)-(mode==="move"?Math.abs(a)*.8:0),lean:(jumping?-.11:mode==="move"?-.075:mode==="wind"?-.12:0)+h*.15+k*(type==="charger"?-.22:.085),recoil:k*2.5,tint:h,attack:k};
 };
 const cache=new Map();
 function assets(T,source,type){
@@ -32,7 +33,7 @@ function create(T,parent,source,type){
  const root=new T.Group();root.position.z=13;parent.add(root);
  const body=new T.Group();root.add(body);
  function mesh(data,z,tint=0xffffff){const m=new T.Mesh(new T.PlaneGeometry(data.w*k,data.h*ky),new T.MeshBasicMaterial({map:data.tex,color:tint,transparent:true,alphaTest:.08,side:T.DoubleSide,depthWrite:false}));m.position.z=z;return m;}
- const upper=mesh(a.upper,2);upper.position.set((a.upper.centerX-56)*k,upper.geometry.parameters.height/2-.8,2);body.add(upper);
+ const upper=mesh(a.upper,2);upper.scale.y=UPPER_HEIGHT/upper.geometry.parameters.height;upper.position.set((a.upper.centerX-56)*k,UPPER_HEIGHT/2,2);body.add(upper);
  function leg(z,tint){const thigh=mesh(a.thigh,z,tint),shin=mesh(a.shin,z+.1,tint),boot=mesh(a.boot,z+.2,tint);root.add(thigh,shin,boot);return {thigh,shin,boot,tint};}
  const rear=leg(-1,0xb6b6b6),front=leg(1,0xffffff),fallen=mesh(a.full,3);root.add(fallen);fallen.visible=false;
  return {root,body,upper,rear,front,fallen,sourceBottom:a.full.removedBottom,pose:null};
@@ -53,7 +54,12 @@ function death(r,t){
 function evidence(T,e){
  const r=e.art?.motion;if(!r?.pose)return null;e.g.updateWorldMatrix(true,true);
  const sole=l=>{const m=l.boot;return m.localToWorld(new T.Vector3(0,-m.geometry.parameters.height/2,0)).y-e.y;};
- const feet=[sole(r.rear),sole(r.front)];return {type:e.type,mode:e.mode,feet,minGround:Math.min(...feet),sourceBottom:r.sourceBottom,attack:r.pose.attack,hit:r.pose.tint};
+ const feet=[sole(r.rear),sole(r.front)];
+ const parts=[r.upper,r.rear.thigh,r.rear.shin,r.rear.boot,r.front.thigh,r.front.shin,r.front.boot];
+ const bounds=new T.Box3();for(const part of parts)bounds.union(new T.Box3().setFromObject(part));
+ const bottom=bounds.min.y-e.y,top=bounds.max.y-e.y,height=top-bottom;
+ const upperHeight=r.upper.geometry.parameters.height*r.upper.scale.y;
+ return {type:e.type,mode:e.mode,feet,minGround:Math.min(...feet),sourceBottom:r.sourceBottom,standingHeight:height,top,bottom,upperHeight,hipHeight:r.pose.hip,upperRatio:upperHeight/height,attack:r.pose.attack,hit:r.pose.tint};
 }
 window.ShanheEnemy={pose,create,draw,death,evidence};
 })();
