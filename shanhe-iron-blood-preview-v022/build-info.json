@@ -1,7 +1,7 @@
 {
-  "version": "0.37",
-  "release": "ART-42",
-  "previous_release": "ART-41",
+  "version": "0.38",
+  "release": "ART-43",
+  "previous_release": "ART-42",
   "features": [
     "Split Japanese infantry weapon art into independently aimable weapon layers: rifle, bayonet rifle and heavy machine gun",
     "Enemy weapons rotate with the enemy aim pose and animate firing recoil without changing combat statistics",
@@ -15,7 +15,8 @@
     "ART-38 returns focus to playfield after committed settings changes and retry; isolated pose-lab audio fixture, explicit reset before wave progression and regression for Space after checkbox changes",
     "Second mission with 12 enemies, 200/280/360 HP boss, dusk tint, session-only campaign progression, cumulative score and retry without double counting",
     "Mission 2 has independent 14-platform map, 12 destructibles, three rescue and weapon locations, new gates and perches, repositioned tank/supply crate and rearranged scenery; shared physics",
-    "Seven original SVG mission-2 environment assets: dusk sky, distant ridge, damaged outpost, checkpoint, steel bridge, industrial fortress and road; mission-specific material selection and bounded atmosphere tint"
+    "Seven original SVG mission-2 environment assets: dusk sky, distant ridge, damaged outpost, checkpoint, steel bridge, industrial fortress and road; mission-specific material selection and bounded atmosphere tint",
+    "Mission 2 heavy armored train with four original component SVGs, twin cannon presentation, locked aiming warnings, phase-specific 2/5/7/3-shot arcade patterns and recovery intervals; first mission boss logic preserved"
   ],
   "browser_test": "NOT_RUN",
   "production_approved": false,
@@ -27,8 +28,8 @@
     "horizontal_scale": "0.60 × vertical scale, matching the protagonists' narrower silhouette",
     "enemy_group_scale": "Absolute scale 1.0 for all classes; X sign is the facing direction, not an enlargement",
     "visual_source": "Three cutouts extracted from a unified protagonist/enemy concept sheet and normalized to the existing animation crop layout",
-    "browser_qa": "NOT_RUN for ART-42",
-    "pages_deployment": "NOT_DEPLOYED for ART-42",
+    "browser_qa": "NOT_RUN for ART-43",
+    "pages_deployment": "NOT_DEPLOYED for ART-43",
     "enemy_weapons": "3/3 independent transparent weapon assets: default rifle, bayonet rifle, heavy machine gun; aim and recoil scenarios verified in browser QA",
     "metadata_revision_qa": "NOT_RUN",
     "manual_playtest": "PENDING",
@@ -38,7 +39,7 @@
     "historical_pages_deployment_run_id": 47402336443,
     "audio_mock_checks": "PASS: 20 mock checks: locked, unlock, center, stereo signs, distance, ambient starts, ambient bounded, blast, duck, recover, combat, ambient toggle, resume ambient, inactive, hidden, voice cap, mute cleanup, zero volume, reset, unsupported",
     "music_mock_checks": "PASS: 13 checks: inactive silent, explore, ducking, bar transition deferred, combat transition, no backlog, boss transition, voice cap, toggle cleanup, resume, zero volume, reset cleanup, suspended silent",
-    "audio_native_qa": "NOT_RUN for ART-42",
+    "audio_native_qa": "NOT_RUN for ART-43",
     "art37_ci": {
       "run_id": 47509998526,
       "commit": "11106e75dca1f1bc492f833ccd43af93a92537b2",
@@ -64,9 +65,16 @@
       "run_id": 47514834628,
       "result": "44/44 PASS"
     },
-    "art_asset_static": "7 SVG assets authored; actual browser texture decode and mission binding checks pending"
+    "art_asset_static": "7 SVG assets authored; actual browser texture decode and mission binding checks pending",
+    "historical_art42_ci": {
+      "commit": "0843ddaedef928552672694a62da440ef175300a",
+      "run_id": 47515407497,
+      "result": "44/44 PASS"
+    },
+    "boss_profile_static": "9/9 PASS",
+    "boss_asset_static": "4 SVG assets authored; real WebGL binding and live attack tests pending"
   },
-  "metadata_revision": "ART-42",
-  "source_commit": "4df1fe03dea3ddf5daec0b2c4523b7505e6bd828",
+  "metadata_revision": "ART-43",
+  "source_commit": "0843ddaedef928552672694a62da440ef175300a",
   "source_commit_role": "parent baseline"
 }

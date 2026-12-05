@@ -1,7 +1,7 @@
 name: Shanhe Integrated WebGL QA
 on:
   push:
-    branches: [main, fix/art-37-audio-acceptance, feat/art-40-campaign-progression, feat/art-41-mission-map, feat/art-42-rail-fire-art]
+    branches: [main, fix/art-37-audio-acceptance, feat/art-40-campaign-progression, feat/art-41-mission-map, feat/art-42-rail-fire-art, feat/art-43-heavy-boss]
     paths:
       - 'shanhe-iron-blood-preview/**'
       - 'shanhe-iron-blood-preview-v022/**'
@@ -22,7 +22,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1 three@0.149.0
       - run: npx playwright install --with-deps chromium
-      - run: node --check shanhe-iron-blood-preview-v022/mission-maps.js && node --check shanhe-iron-blood-preview-v022/campaign.js && node --check shanhe-iron-blood-preview-v022/game.js && node --check shanhe-iron-blood-preview-v022/motion.js && node --check shanhe-iron-blood-preview-v022/fx.js && node --check shanhe-iron-blood-preview-v022/environment.js && node --check shanhe-iron-blood-preview-v022/impact.js && node --check shanhe-iron-blood-preview-v022/grip.js && node --check shanhe-iron-blood-preview-v022/aim-pose.js && node --check shanhe-iron-blood-preview-v022/crouch.js && node --check shanhe-iron-blood-preview-v022/actions.js && node --check shanhe-iron-blood-preview-v022/enemy-motion.js && node --check shanhe-iron-blood-preview-v022/machine-motion.js && node --check shanhe-iron-blood-preview-v022/platforms.js && node --check shanhe-iron-blood-preview-v022/props.js && node shanhe-iron-blood-preview-v022/qa.cjs
+      - run: node --check shanhe-iron-blood-preview-v022/heavy-boss.js && node --check shanhe-iron-blood-preview-v022/mission-maps.js && node --check shanhe-iron-blood-preview-v022/campaign.js && node --check shanhe-iron-blood-preview-v022/game.js && node --check shanhe-iron-blood-preview-v022/motion.js && node --check shanhe-iron-blood-preview-v022/fx.js && node --check shanhe-iron-blood-preview-v022/environment.js && node --check shanhe-iron-blood-preview-v022/impact.js && node --check shanhe-iron-blood-preview-v022/grip.js && node --check shanhe-iron-blood-preview-v022/aim-pose.js && node --check shanhe-iron-blood-preview-v022/crouch.js && node --check shanhe-iron-blood-preview-v022/actions.js && node --check shanhe-iron-blood-preview-v022/enemy-motion.js && node --check shanhe-iron-blood-preview-v022/machine-motion.js && node --check shanhe-iron-blood-preview-v022/platforms.js && node --check shanhe-iron-blood-preview-v022/props.js && node shanhe-iron-blood-preview-v022/qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
