@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "isolated-playable-game-and-GLB-preview",
+  "previewPath": "taipei-street-courier/art20d-preview.html",
+  "sourceRepository": "kevin781130-netizen/TAIPEI-STREET-COURIER",
+  "sourceBranch": "feat/trenchbroom-ximending-road-20261207",
+  "sourceCommit": "573293b917f05a9f88bc98d2745f7ebc7b96e2ec",
+  "glb": {
+    "filename": "ximen-compact.glb",
+    "bytes": 948248,
+    "sha256": "12d75894f5828a350538219434320ee758abaecf6d4b52f8700bd726bf61282d",
+    "delivery": "user selects local file from supplied ZIP"
+  },
+  "gameShell": {
+    "repository": "kevin781130-netizen/GAME-TEST-LAB",
+    "commit": "bc481c0c1264870e3bdbd273b57d1bde09151ba1",
+    "path": "taipei-street-courier/index.html"
+  },
+  "scope": "New isolated preview page only. Existing index.html, game runtime, source MAIN and production game remain unchanged.",
+  "verification": {
+    "githubFilesCommitted": "pending",
+    "pagesPropagation": "pending",
+    "browserRuntime": "not yet tested",
+    "inWorldRoadReplacement": false
+  }
+}
