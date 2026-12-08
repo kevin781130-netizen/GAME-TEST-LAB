@@ -1,0 +1,180 @@
+name: Sync private Godot build to public preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/godot-preview-sync.yml"
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shanhe-godot-preview-sync
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout public preview site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Checkout private Godot source
+        uses: actions/checkout@v4
+        with:
+          repository: kevin781130-netizen/shanhe-iron-blood
+          ref: feat/godot-web-preview-bridge-20261208
+          token: \${{ secrets.SHANHE_SOURCE_READ_TOKEN }}
+          path: source
+          lfs: true
+          persist-credentials: false
+
+      - name: Detect new source revision
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha="$(git -C source rev-parse HEAD)"
+          deployed_sha=""
+          if [ -f shanhe-godot/BUILD_INFO.txt ]; then
+            deployed_sha="$(sed -n 's/^source_sha=//p' shanhe-godot/BUILD_INFO.txt | head -n 1)"
+          fi
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo "deployed_sha=$deployed_sha" >> "$GITHUB_OUTPUT"
+          if [ "$source_sha" = "$deployed_sha" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new Godot source revision; public preview is already current."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "New source revision: $source_sha"
+          fi
+
+      - name: Setup Godot 4.3 and Web export templates
+        if: steps.source.outputs.changed == 'true'
+        uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
+        with:
+          version: 4.3.0
+          use-dotnet: false
+          include-templates: true
+          cache: true
+
+      - name: Verify engine and import project
+        if: steps.source.outputs.changed == 'true'
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(godot --version)"
+          printf 'Godot: %s\n' "$version"
+          [[ "$version" =~ ^4\.3(\.|$) ]]
+          godot --headless --path . --editor --import
+
+      - name: Run main scene and gameplay smoke tests
+        if: steps.source.outputs.changed == 'true'
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          run_smoke() {
+            local script="$1"
+            local marker="$2"
+            local output
+            if ! output="$(godot --headless --path . --script "res://tests/\${script}" 2>&1)"; then
+              printf '%s\n' "$output"
+              echo "Godot smoke test failed: \${script}" >&2
+              return 1
+            fi
+            printf '%s\n' "$output"
+            if printf '%s\n' "$output" | grep -Eq '^(SCRIPT ERROR:|ERROR:|FATAL:|Parse Error:|[A-Z_]+_SMOKE_FAIL:)'; then
+              echo "Godot reported an engine/script error: \${script}" >&2
+              return 1
+            fi
+            if ! printf '%s\n' "$output" | grep -Fq "$marker"; then
+              echo "Missing success marker $marker from \${script}" >&2
+              return 1
+            fi
+          }
+
+          run_smoke main_scene_smoke.gd MAIN_SCENE_SMOKE_PASS
+          run_smoke smoke.gd CORE_SMOKE_PASS
+          run_smoke controller_smoke.gd CONTROLLER_SMOKE_PASS
+          run_smoke combat_smoke.gd COMBAT_SMOKE_PASS
+          run_smoke encounter_smoke.gd ENCOUNTER_SMOKE_PASS
+          run_smoke coop_smoke.gd COOP_SMOKE_PASS
+          run_smoke vehicle_smoke.gd VEHICLE_SMOKE_PASS
+          run_smoke boss_smoke.gd BOSS_SMOKE_PASS
+          run_smoke stage_smoke.gd STAGE_SMOKE_PASS
+          run_smoke audio_smoke.gd AUDIO_SMOKE_PASS
+          run_smoke slice_smoke.gd SLICE_SMOKE_PASS
+
+      - name: Export Godot release build for Web
+        if: steps.source.outputs.changed == 'true'
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/web
+          godot --headless --path . --export-release "Web" build/web/index.html
+          test -s build/web/index.html
+          wasm_count="$(find build/web -maxdepth 1 -type f -name '*.wasm' -size +0c | wc -l)"
+          pck_count="$(find build/web -maxdepth 1 -type f -name '*.pck' -size +0c | wc -l)"
+          js_count="$(find build/web -maxdepth 1 -type f -name '*.js' -size +0c | wc -l)"
+          test "$wasm_count" -ge 1
+          test "$pck_count" -ge 1
+          test "$js_count" -ge 1
+          printf 'WEB_EXPORT_FILES_PASS html=1 wasm=%s pck=%s js=%s\n' "$wasm_count" "$pck_count" "$js_count"
+
+      - name: Publish Godot preview beside existing builds
+        if: steps.source.outputs.changed == 'true'
+        shell: bash
+        env:
+          SOURCE_SHA: \${{ steps.source.outputs.source_sha }}
+          SOURCE_BRANCH: feat/godot-web-preview-bridge-20261208
+        run: |
+          set -euo pipefail
+          rm -rf shanhe-godot
+          mkdir -p shanhe-godot
+          cp -a source/build/web/. shanhe-godot/
+          {
+            printf 'source_sha=%s\n' "$SOURCE_SHA"
+            printf 'source_branch=%s\n' "$SOURCE_BRANCH"
+            printf 'godot_version=%s\n' "$(godot --version)"
+            printf 'built_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > shanhe-godot/BUILD_INFO.txt
+
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("index.html")
+          html = page.read_text(encoding="utf-8")
+          marker = '<a class="card" href="./shanhe-godot/">'
+          if marker not in html:
+              needle = '<section class="grid">'
+              card = '''<section class="grid">
+                <a class="card" href="./shanhe-godot/"><span class="tag">Godot 4.3 · Engine Build</span><h2>山河鐵血｜Godot Web 試玩</h2><p>由私有 Godot 專案自動匯出，獨立於原有 Three.js 版本；通過引擎 Smoke Test 後才更新。</p></a>'''
+              if needle not in html:
+                  raise SystemExit("Cannot locate preview card grid in root index.html")
+              page.write_text(html.replace(needle, card, 1), encoding="utf-8")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shanhe-godot index.html
+          if git diff --cached --quiet; then
+            echo "Generated preview is unchanged; no commit required."
+            exit 0
+          fi
+          git commit -m "deploy(shanhe): publish Godot Web preview"
+          git push origin HEAD:main
+
+      - name: Report skipped unchanged source
+        if: steps.source.outputs.changed == 'false'
+        run: echo "SHANHE_GODOT_PREVIEW_UP_TO_DATE"
