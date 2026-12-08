@@ -27,12 +27,30 @@ jobs:
           ref: main
           persist-credentials: true
 
+      - name: Verify private source token access
+        shell: bash
+        env:
+          SOURCE_TOKEN: ${{ secrets.SHANHE_SOURCE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$SOURCE_TOKEN" || { echo "SHANHE_SOURCE_READ_TOKEN is missing or empty." >&2; exit 1; }
+          response_file="$(mktemp)"
+          status="$(curl -sS -o "$response_file" -w '%{http_code}' \
+            -H "Authorization: Bearer $SOURCE_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/kevin781130-netizen/shanhe-iron-blood)"
+          message="$(jq -r '.message // "OK"' "$response_file")"
+          rm -f "$response_file"
+          printf 'PRIVATE_SOURCE_API_HTTP_STATUS=%s MESSAGE=%s\n' "$status" "$message"
+          test "$status" = "200" || exit 1
+
       - name: Checkout private Godot source
         uses: actions/checkout@v4
         with:
           repository: kevin781130-netizen/shanhe-iron-blood
           ref: feat/godot-web-preview-bridge-20261208
-          token: \${{ secrets.SHANHE_SOURCE_READ_TOKEN }}
+          token: ${{ secrets.SHANHE_SOURCE_READ_TOKEN }}
           path: source
           lfs: true
           persist-credentials: false
@@ -88,18 +106,18 @@ jobs:
             local script="$1"
             local marker="$2"
             local output
-            if ! output="$(godot --headless --path . --script "res://tests/\${script}" 2>&1)"; then
+            if ! output="$(godot --headless --path . --script "res://tests/${script}" 2>&1)"; then
               printf '%s\n' "$output"
-              echo "Godot smoke test failed: \${script}" >&2
+              echo "Godot smoke test failed: ${script}" >&2
               return 1
             fi
             printf '%s\n' "$output"
             if printf '%s\n' "$output" | grep -Eq '^(SCRIPT ERROR:|ERROR:|FATAL:|Parse Error:|[A-Z_]+_SMOKE_FAIL:)'; then
-              echo "Godot reported an engine/script error: \${script}" >&2
+              echo "Godot reported an engine/script error: ${script}" >&2
               return 1
             fi
             if ! printf '%s\n' "$output" | grep -Fq "$marker"; then
-              echo "Missing success marker $marker from \${script}" >&2
+              echo "Missing success marker $marker from ${script}" >&2
               return 1
             fi
           }
@@ -137,7 +155,7 @@ jobs:
         if: steps.source.outputs.changed == 'true'
         shell: bash
         env:
-          SOURCE_SHA: \${{ steps.source.outputs.source_sha }}
+          SOURCE_SHA: ${{ steps.source.outputs.source_sha }}
           SOURCE_BRANCH: feat/godot-web-preview-bridge-20261208
         run: |
           set -euo pipefail
