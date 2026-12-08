@@ -1,0 +1,4 @@
+source_sha=cc29f31d4cf49c5e9b61bd4ee52be9cf72dd203a
+source_branch=feat/godot-web-preview-bridge-20261208
+godot_version=4.3.stable.official.77dcf97d8
+built_at_utc=2026-12-08T09:20:48Z
